@@ -15,7 +15,8 @@
 
 ## 고치기
 - 내용: `build/data.py` · 가이드 선: `build/guides.py` · 페이지: `build/build.py`
-- `python3 build/build.py` → 페이지와 `docs/image_requests/jobs.jsonl`(그림 82장)을 다시 만듭니다.
+- `python3 build/build.py` → 페이지와 `docs/image_requests/jobs_redo.jsonl`(다시 만들 그림)을 만듭니다. 처음 요청한 82장은 `jobs.jsonl`에 그대로 둡니다.
+- 받은 그림에서 본 점과 다시 만들 목록: `build/results.py`
 - `python3 -m http.server 8770` 뒤 `python3 build/check_pages.py` → 화면 점검
 - 완성 그림을 `assets/img/<키>.webp`로 넣고 다시 빌드하면 그림이 먼저 보이고 가이드 선은 접힙니다.
 

@@ -130,7 +130,7 @@ P = {
  ('tea_sketch','스프링 크로키북','종이와 철사','네모난 책과 반복되는 철사 고리가 있어 원근이 잘 드러납니다.',
   "close-up of one hand holding a closed beige spiral sketchbook against her side","a closed sketchbook with a plain blank beige cover and a row of evenly spaced dark wire rings along one edge, held naturally by one hand with five fingers",
   ('철사 고리 쪽으로 돌아 낮게 봅니다. 고리가 멀어질수록 작아지고 촘촘해집니다.',"The camera moves close to the near end of the wire rings and looks along them, so the near rings are large and wide apart and the far rings are small and close together.",60,-5),
-  ('줄지어 선 고리가 손으로 이어지게 둡니다. 반복되는 모양이 길잡이가 됩니다.',"The row of wire rings runs from the lower left corner toward the hand at the right third of the picture and leads the eye to the hand.",1.15,.6,.5),
+  ('줄지어 선 고리가 손으로 이어지게 둡니다. 반복되는 모양이 길잡이가 됩니다.',"The sketchbook keeps its normal size and lies diagonally, so its straight row of wire rings points from the lower left toward the hand at the right third of the picture and leads the eye to the hand.",1.15,.6,.5),
   ('뒤쪽 위에서 비춥니다. 철사 고리마다 반짝이는 점이 하나씩 생깁니다.',"The light comes from above and behind, so each wire ring has one small bright highlight and the cover stays evenly soft and matte.",75),
   ['고리 간격이 고르게 줄어드는가','손가락이 다섯 개인가','표지에 글자가 없는가']),
  ('tea_collar','셔츠 깃과 단추','회색 면','무채색이라 색 대신 밝기만으로 모양을 보여 줘야 합니다.',

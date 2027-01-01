@@ -5,6 +5,7 @@ import os, json, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import WHO, P, CH
 import guides
+from results import NOTES, REDO
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); E=html.escape
 SITE='https://adminmrobo.github.io/drawing_lab_props/'; REPO='https://github.com/adminmrobo/drawing_lab_props'
 S1='https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/'; L15='https://adminmrobo.github.io/drawing_lab_15/'
@@ -19,6 +20,7 @@ def face(k,e): return f'<img src="assets/chars/{k}_{e}.webp" alt="{NM[k]}" width
 def talk(L): return '<div class="talk">'+''.join(f'<div class="line{" r" if k in ("haru","sia","moa","teacher") else ""}">{face(k,e)}<div class="bub"><b style="color:var(--c-{CL[k]})">{NM[k]}</b>{E(t)}</div></div>' for k,e,t in L)+'</div>'
 CSS='''<style>:root{--c-tea:#35507a}.room{scroll-margin-top:64px}.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}@media(max-width:720px){.four{grid-template-columns:minmax(0,1fr)}}
 .four article{border:1px solid #d5dbe2;border-radius:16px;overflow:hidden;background:#fff;min-width:0}.four img{display:block;width:100%;height:auto}.four .tx{padding:10px 14px 12px}.four h4{margin:0 0 2px;font-size:18px}.four p{margin:0 0 6px}.four summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:700}.four .promptbox{margin:0}.four pre{max-height:240px;overflow:auto}
+.got{background:#eef5ff;border-left:4px solid #3b6fc4;padding:6px 10px;border-radius:6px}.fa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}.fa figure{margin:0;border:1px solid #d5dbe2;border-radius:14px;overflow:hidden;background:#fff}.fa img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}.fa figcaption{padding:8px 12px}@media(max-width:620px){.fa{grid-template-columns:minmax(0,1fr)}}
 .lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:8px 0}.lg i{display:inline-block;width:20px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}.lg i.d{width:12px;height:12px;border-radius:50%}
 .mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.mini a{border:1px solid #d5dbe2;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}.mini img{display:block;width:100%;height:auto}.mini span{display:block;padding:6px 10px 10px;font-weight:700}
 .stu{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:860px){.stu{grid-template-columns:minmax(0,1fr)}}.stu svg{width:100%;height:auto;display:block;border:1px solid #d5dbe2;border-radius:14px;background:#fff}.stu label{display:block;font-weight:700;margin:6px 0}.stu input[type=range]{width:100%;height:36px}.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.seg button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #b9c3cf;background:#fff;font:inherit;cursor:pointer}.seg button[aria-pressed=true]{background:#0b6f6b;color:#fff;border-color:#0b6f6b}.mis li.ok{color:#13733a;font-weight:700}</style>'''
@@ -61,9 +63,26 @@ Camera: at the same height as the subject, straight on. Light: soft even dayligh
 Background: plain white.
 One single picture, one person, no panels. {tail}"""
     cm,em,li=pr[6],pr[7],pr[8]
-    return [base,f"Same image (reference image 1). Change only: the camera position. {cm[1]} Keep the same {W['human']}, accessory, clothes, colors and light. {tail}",f"Same image (reference image 1). Change only: the framing and the focus. {em[1]} Keep the same {W['human']}, accessory, clothes, colors and light. {tail}",f"Same image (reference image 1). Change only: the light. {li[1]} Keep the same {W['human']}, accessory, clothes, camera and framing. {tail}"]
+    out=[base,f"Same image (reference image 1). Change only: the camera position. {cm[1]} Keep the same {W['human']}, accessory, clothes, colors and light. {tail}",f"Same image (reference image 1). Change only: the framing and the focus. {em[1]} Keep the same {W['human']}, accessory, clothes, colors and light. {tail}",f"Same image (reference image 1). Change only: the light. {li[1]} Keep the same {W['human']}, accessory, clothes, camera and framing. {tail}"]
+    return [redo_prompt(w,pr,v) if f'{k}_{v}' in REDO else q for (v,_,_),q in zip(V,out)]
+def redo_prompt(w,pr,v):
+    W=WHO[w]; h=W['human']; fr=pr[4] or P['doc'][0][4].replace('the teal-framed rectangular glasses','the thin round glasses')
+    if pr[0]=='doc_round' and v=='base': ch="Replace the teal rectangular glasses with "+pr[5].replace('thin dark metal round frames','thin dark metal round-framed glasses')+". Remove the teal frames completely. His expression is calm and neutral."
+    else:
+        ch=pr[dict(cam=6,emph=7,light=8)[v]][1]
+        if v=='cam': ch='Move the camera, not the object. '+ch+' The whole scene, including the body and clothes around the accessory, is seen from this new camera position. The accessory keeps its real size and shape.'
+    keep=dict(base='Keep the same camera, framing, face, hair, clothes and light',cam='Keep the same accessory, clothes, colors and light',emph='Keep the same accessory, clothes, colors and light',light='Keep the same accessory, clothes, camera and framing')[v]
+    return f"""Redraw reference image 1 as a wide 3:2 close-up with one change only.
+Change: {ch}
+This stays a close-up of the accessory. Reference image 1 shows a {fr.replace('close-up of ','close-up of ',1)}. Do not zoom out and do not show the whole {h}; the accessory stays the largest thing in the picture.
+{keep}. Same clean anime line art and two-tone cel shading as reference image 1. Plain white background.
+One single picture, no panels. Anatomy is natural and every arm is connected to the body.
+No text, letters, numbers or logos in the image."""
 def changed(pr):
     return ['이 그림을 출발점으로 삼습니다. 나머지 세 장은 여기서 하나만 바꿉니다.' if pr[0]!='doc_round' else '청록 사각 안경의 기준 그림에서 안경만 바꿉니다. 그래서 두 안경을 바로 비교할 수 있습니다.',pr[6][0],pr[7][0],pr[8][0]]
+def res(k):
+    if k in NOTES: return f'<p class="got"><b>실제 결과</b> {E(NOTES[k])}</p>'
+    return '<p class="hint">완성 그림 준비 중 · 지금은 가이드 선입니다.</p>' if k in REDO else ''
 def art(key,alt):
     g=f'<img src="assets/guide/{key}.svg" alt="{E(alt)} 가이드 선" width="600" height="400" loading="lazy">'
     if os.path.exists(f'{ROOT}/assets/img/{key}.webp'): return f'<img src="assets/img/{key}.webp" alt="{E(alt)}" width="1200" height="800" loading="lazy"><details class="tx"><summary>가이드 선 보기</summary>{g}</details>'
@@ -78,8 +97,8 @@ def chapter(w):
     for n,pr in enumerate(ps,1):
         pm,ch=prompts(w,pr),changed(pr); cards=''
         for (v,h,sub),t,q in zip(V,ch,pm):
-            first='' if v=='base' and pr[0]!='doc_round' else '<p class="hint">'+('청록 사각 안경 기준 그림' if v=='base' else '기준 그림')+'을 만든 대화에 이어서 넣습니다.</p>'
-            cards+=f'<article>{art(pr[0]+"_"+v,pr[1]+" "+h)}<div class="tx"><h4>{h}</h4><p class="muted">{sub}</p><p>{E(t)}</p><details><summary>프롬프트</summary>{first}<div class="promptbox"><pre>{E(q)}</pre><button type="button" class="btn copybtn">복사하기</button> <span class="hint"></span></div></details></div></article>'
+            first='' if v=='base' and pr[0]!='doc_round' else '<p class="hint">'+('청록 사각 안경 기준 그림' if v=='base' else '기준 그림')+('을 첨부하고 넣습니다.</p>' if f'{pr[0]}_{v}' in REDO else '을 만든 대화에 이어서 넣습니다.</p>')
+            cards+=f'<article>{art(pr[0]+"_"+v,pr[1]+" "+h)}<div class="tx"><h4>{h}</h4><p class="muted">{sub}</p><p>{E(t)}</p>{res(pr[0]+"_"+v)}<details><summary>프롬프트</summary>{first}<div class="promptbox"><pre>{E(q)}</pre><button type="button" class="btn copybtn">복사하기</button> <span class="hint"></span></div></details></div></article>'
         s+=f'''<section class="room" id="{pr[0]}"><div class="wrap"><div class="roomno">{W['no']}장 · 소품 {n}</div><h2>{E(pr[1])}</h2><p><b>재질</b> {E(pr[2])}. {E(pr[3])}</p><div class="four">{cards}</div><div class="box"><b>결과에서 확인할 것</b><ul>{''.join(f'<li>{E(x)}</li>' for x in pr[9])}</ul></div></div></section>
 '''
     N=C['num']; q=C['quiz']; a,b=C['score']
@@ -97,11 +116,12 @@ def index():
     s+=f'''<header class="hero"><div class="wrap"><span class="kicker">드로잉 연구실 · 소품 특집</span><h1>작은 물건을 주인공으로</h1><p class="lead">안경, 넥타이, 리본, 귀걸이, 운동화. 늘 곁에 있지만 그림에서는 묻히기 쉬운 소품 20개를 카메라, 배치, 빛으로 살려 봅니다.</p><p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AU}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap"><div class="three"><h2>처음 오신 분께 — 세 줄로 먼저 보기</h2><ul><li><b>무엇을</b>: 다섯 사람의 소품을 네 장씩, 모두 80장으로 봅니다.</li><li><b>왜 중요한가</b>: 소품은 작아서 구도와 빛이 조금만 달라져도 차이가 크게 보입니다. 원리를 익히기에 좋습니다.</li><li><b>작업에서는</b>: 장면마다 붙은 프롬프트를 복사해 직접 만들고, 확인할 것 세 가지로 점검합니다.</li></ul></div>
 {talk([('doctor','e07','오늘은 얼굴이 아니라 제 안경이 주인공입니다.'),('jupanbot','e16','안경을 크게 그리면 끝나는 일 아닙니까?'),('fruitfly','e07','크게만 그리면 반사 때문에 눈이 가려질걸. 카메라, 배치, 빛을 하나씩 바꿔 보자.'),('teacher','e01','제 연필도 잊지 마세요.')])}</div></section>
-<section id="how"><div class="wrap"><h2>보는 법 — 한 번에 하나만 바꾸기</h2><div class="tbl"><table><thead><tr><th>그림</th><th>바꾸는 것</th><th>그대로 두는 것</th></tr></thead><tbody><tr><td>기준</td><td>없음</td><td>눈높이, 고른 빛, 흰 배경</td></tr><tr><td>카메라 구도</td><td>카메라의 방향과 높이</td><td>소품, 옷, 빛</td></tr><tr><td>강조 구도</td><td>화면 속 크기, 자리, 초점</td><td>소품, 옷, 빛</td></tr><tr><td>빛의 명암</td><td>빛의 방향과 세기</td><td>소품, 옷, 카메라, 배치</td></tr></tbody></table></div>{LG}<p class="muted">지금은 가이드 선 그림입니다. 완성 그림은 만들어지는 대로 넣습니다.</p></div></section>
+<section id="how"><div class="wrap"><h2>보는 법 — 한 번에 하나만 바꾸기</h2><div class="tbl"><table><thead><tr><th>그림</th><th>바꾸는 것</th><th>그대로 두는 것</th></tr></thead><tbody><tr><td>기준</td><td>없음</td><td>눈높이, 고른 빛, 흰 배경</td></tr><tr><td>카메라 구도</td><td>카메라의 방향과 높이</td><td>소품, 옷, 빛</td></tr><tr><td>강조 구도</td><td>화면 속 크기, 자리, 초점</td><td>소품, 옷, 빛</td></tr><tr><td>빛의 명암</td><td>빛의 방향과 세기</td><td>소품, 옷, 카메라, 배치</td></tr></tbody></table></div>{LG}<p class="muted">완성 그림이 아직 없는 자리에는 가이드 선을 먼저 넣었습니다.</p></div></section>
+<section id="fail"><div class="wrap"><h2>실제로 막혔던 곳 — 소품을 시켰는데 전신이 나왔다</h2><div class="fa"><figure><img src="assets/img/haru_hem_base.webp" alt="청바지 밑단을 크게 잡은 기준 그림" width="1200" height="800" loading="lazy"><figcaption>기준 그림: 밑단만 크게</figcaption></figure><figure><img src="assets/img/fail_haru_hem_light.webp" alt="빛만 바꾸라고 했는데 하루의 전신이 나온 그림" width="600" height="900" loading="lazy"><figcaption>빛만 바꾸라고 했더니: 하루 전신</figcaption></figure><figure><img src="assets/img/fail_moa_loafer_cam.webp" alt="로퍼를 위에서 보라고 했는데 모아의 전신이 나온 그림" width="600" height="900" loading="lazy"><figcaption>로퍼를 위에서 보라고 했더니: 모아 전신</figcaption></figure></div><p>기준 그림과 함께 <b>전신 참고 그림</b>을 한 장 더 붙였던 것이 원인으로 보입니다. AI가 글보다 전신 그림의 구도를 따라간 것입니다.</p><div class="box"><b>이렇게 고쳤습니다</b><ul><li>참고 그림은 기준 그림 한 장만 붙인다.</li><li>"전신을 보이지 말고, 소품이 화면에서 가장 크게"라고 적는다.</li><li>카메라를 바꿀 때는 "물건이 아니라 카메라를 옮긴다"고 적는다.</li></ul></div></div></section>
 <section id="list"><div class="wrap"><h2>소품 20개</h2>'''
     for w in ORD:
         W=WHO[w]; s+=f'<h3 style="margin-top:26px">{face(*FACE[w])} <a href="{W["file"]}">{W["no"]}장 {E(CH[w]["title"])}</a></h3><div class="mini">'+''.join(f'<a href="{W["file"]}#{p[0]}"><img src="'+(f'assets/img/{p[0]}_base.webp' if os.path.exists(f"{ROOT}/assets/img/{p[0]}_base.webp") else f'assets/guide/{p[0]}_base.svg')+f'" alt="" width="600" height="400" loading="lazy"><span>{E(p[1])}</span></a>' for p in P[w])+'</div>'
-    s+=f'''</div></section><section><div class="wrap"><h2>6장 소품 촬영대</h2><p>카메라, 크기와 자리, 빛을 직접 움직이며 박사의 안경을 찍어 봅니다.</p><div class="next"><a href="06_studio.html">촬영대로 가기 →</a></div></div></section>
+    s+=f'''</div></section><section><div class="wrap"><figure class="art" style="margin:0"><img src="assets/img/group.webp" alt="자기 소품을 들어 보이는 하루, 시아, 박사, 작화선생, 모아" width="1200" height="800" loading="lazy"><figcaption>오늘의 모델 다섯 사람</figcaption></figure></div></section><section><div class="wrap"><h2>6장 소품 촬영대</h2><p>카메라, 크기와 자리, 빛을 직접 움직이며 박사의 안경을 찍어 봅니다.</p><div class="next"><a href="06_studio.html">촬영대로 가기 →</a></div></div></section>
 <section><div class="wrap"><h2>함께 보면 좋은 편</h2><ul><li><a href="{S1}02_light.html">구조 먼저 2부 · 빛과 그림자</a>: 밝기와 그림자의 기초</li><li><a href="{S1}appendix_curvature_folds.html">특별편 · 천의 기하학</a>: 옷에 주름이 생기는 까닭</li><li><a href="{L15}">드로잉 연구실 15 · 카메라 앵글 편</a>: 사람을 찍는 카메라</li></ul></div></section>
 '''
     s+=kg('index.html',[('method/one-change','Method','한 번에 하나만 바꾸기','Change one thing at a time','#how','기준에서 카메라, 배치, 빛 가운데 하나만 바꿔 비교한다'),('method/camera','Method','카메라 구도','Camera angle','#how','카메라의 방향과 높이만 옮긴다'),('method/emphasis','Method','강조 구도','Emphasis by framing and focus','#how','크기, 자리, 초점으로 눈길을 소품에 모은다'),('method/light','Method','빛의 명암','Light and shade','#how','빛의 방향으로 재질과 부피를 보인다')],[('method/one-change','explains','method/camera'),('method/one-change','explains','method/emphasis'),('method/one-change','explains','method/light')])+foot()+'</body></html>'
@@ -130,5 +150,15 @@ def jobs():
     J.append(dict(key='cover',size='1536x1024',refs=['refs/style_cover.png','refs/trio.png','refs/duo.png'],page='index.html',part='표지(픽셀아트)',alt='소품 촬영대 앞에 모인 연구실 식구들',prompt=f"Website top cover illustration, wide 16:9.\nStyle: 16-bit RPG pixel art in the same look as reference image 1 (crisp small pixels, bold dark outlines, bright daylight). Use reference image 1 for the art style only, not for its scene.\n{cast}\nScene: a bright white laboratory turned into a small product photo studio. In the center, a round white display table under a soft lamp holds a pair of round glasses, a black tie, a gray bow, one lavender sneaker and a yellow pencil, drawn large and easy to read. The Doctor looks at the table through a camera on a tripod, the drawing teacher sketches beside him, Haru holds a white reflector board, Sia holds a small lamp, and Moa arranges the gray bow. All faces and hands stay in the middle three quarters of the picture height.\nBackground: mostly white, uncluttered.\n{tl}"))
     J.append(dict(key='group',size='1536x1024',refs=['refs/trio.png','refs/duo.png'],page='index.html',part='단체 그림',alt='자기 소품을 들어 보이는 다섯 사람',prompt=f"Illustration, wide 3:2.\nStyle: clean anime illustration with crisp line art and two-tone cel shading, in the same art style as the reference images.\n{cast.replace('Reference image 2','Reference image 1').replace('Reference image 3','Reference image 2')}\nScene: the five people stand in one row, seen from the waist up, and each shows one accessory to the viewer: Haru lifts one white hoodie string, Sia touches her gray bow, the Doctor in the center adjusts his teal rectangular glasses with one finger, the drawing teacher points at the yellow pencil behind her left ear, and Moa touches the white ribbon above her left ear. Each hand has five fingers.\nLight: soft daylight from the upper left. Background: plain white.\n{tl}"))
     open(ROOT+'/docs/image_requests/jobs.jsonl','w').write(''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in J)); return len(J)
+def redo_jobs():
+    J=[]
+    for w in ORD:
+        for pr in P[w]:
+            for (v,h,_),q in zip(V,prompts(w,pr)):
+                k=pr[0]+'_'+v
+                if k not in REDO: continue
+                ref='refs/doc_teal_base.png' if k=='doc_round_base' else 'out:doc_round_base' if pr[0]=='doc_round' else f'refs/{pr[0]}_base.png'
+                J.append(dict(key=k,size='1536x1024',refs=[ref],prompt=q,page=WHO[w]['file'],part=f"{WHO[w]['no']}장 {pr[1]} · {h}",alt=f"{WHO[w]['name']}의 {pr[1]} — {h}"))
+    open(ROOT+'/docs/image_requests/jobs_redo.jsonl','w').write(''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in J)); return len(J)
 if __name__=='__main__':
-    guides.make(); [chapter(w) for w in ORD]; index(); studio(); print('jobs',jobs())
+    guides.make(); [chapter(w) for w in ORD]; index(); studio(); print('redo',redo_jobs())
