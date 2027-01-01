@@ -1,8 +1,9 @@
 (function(){
+var L10=window.L10N||{};function tr(k,o){var v=L10[k]||k;for(var q in o||{})v=v.split('{'+q+'}').join(o[q]);return v}
 var $=function(i){return document.getElementById(i)},sv=$('sv'),kind='round',moved={},D=Math.PI/180;
 var ids=['yaw','pit','siz','px','lit'];
 function val(){var o={};ids.forEach(function(i){o[i]=+$(i).value});return o}
-function dir(a,l,r){return a===0?'정면':(a>0?r:l)+' '+Math.abs(a)+'°'}
+function dir(a){return a===0?tr('정면'):tr(a>0?'오른쪽 {a}°':'왼쪽 {a}°',{a:Math.abs(a)})}
 function draw(){
  var v=val(),y=v.yaw*D,p=v.pit*D,cx=v.px*6,cy=190,s=v.siz*6/14;
  // 좌표 단위 cm. 안경 전체 폭 14, 렌즈 폭 5.4
@@ -25,14 +26,14 @@ function draw(){
  var lx=300+250*Math.sin(v.lit*D),ly=52-26*Math.cos(v.lit*D)+Math.abs(v.lit)*.5;h+='<circle cx="'+lx+'" cy="'+ly+'" r="14" fill="#ffd54a" stroke="#d99a00" stroke-width="3"/>';
  sv.innerHTML=h;
  var W=Math.cos(y)*100;
- $('v-yaw').textContent=dir(v.yaw,'왼쪽','오른쪽');$('v-pit').textContent=v.pit===0?'눈높이':(v.pit>0?'위에서 ':'아래에서 ')+Math.abs(v.pit)+'°';$('v-siz').textContent=v.siz+'%';$('v-px').textContent=v.px+'%';$('v-lit').textContent=dir(v.lit,'왼쪽','오른쪽');
- $('ro').innerHTML='렌즈 폭 <b>'+W.toFixed(0)+'%</b> · 반사 <b>'+(gl*100).toFixed(0)+'%</b> · 테 그림자 <b>'+Math.abs(sh).toFixed(1)+' cm</b> 밀림<br>'+(gl>.5?'렌즈가 하얗게 반사되어 눈이 잘 안 보입니다. 빛을 옆으로 옮겨 보세요.':Math.abs(v.yaw)>=60?'렌즈가 좁은 타원으로 보입니다. 안경다리까지 잘 보이는 각도입니다.':'눈이 잘 보입니다. 이제 자리와 크기로 눈길을 모아 보세요.');
+ $('v-yaw').textContent=dir(v.yaw);$('v-pit').textContent=v.pit===0?tr('눈높이'):tr(v.pit>0?'위에서 {a}°':'아래에서 {a}°',{a:Math.abs(v.pit)});$('v-siz').textContent=v.siz+'%';$('v-px').textContent=v.px+'%';$('v-lit').textContent=dir(v.lit);
+ $('ro').innerHTML=tr('렌즈 폭 {w}% · 반사 {g}% · 테 그림자 {s} cm 밀림',{w:'<b>'+W.toFixed(0)+'</b>',g:'<b>'+(gl*100).toFixed(0)+'</b>',s:'<b>'+Math.abs(sh).toFixed(1)+'</b>'})+'<br>'+(gl>.5?tr('렌즈가 하얗게 반사되어 눈이 잘 안 보입니다. 빛을 옆으로 옮겨 보세요.'):Math.abs(v.yaw)>=60?tr('렌즈가 좁은 타원으로 보입니다. 안경다리까지 잘 보이는 각도입니다.'):tr('눈이 잘 보입니다. 이제 자리와 크기로 눈길을 모아 보세요.'));
  var t=Math.min(Math.abs(v.px-33.3),Math.abs(v.px-66.7));
  pass(0,moved.yaw&&kind==='round'&&Math.abs(v.yaw)===60);
  pass(1,moved.lit&&v.yaw===0&&gl<.2);
  pass(2,moved.siz&&moved.px&&v.siz<=40&&t<=1.5);
 }
-function pass(i,ok){var li=$('ml').children[i];if(ok&&!li.classList.contains('ok')){li.classList.add('ok');li.querySelector('span').textContent='— 통과'}}
+function pass(i,ok){var li=$('ml').children[i];if(ok&&!li.classList.contains('ok')){li.classList.add('ok');li.querySelector('span').textContent=tr('— 통과')}}
 ids.forEach(function(i){$(i).addEventListener('input',function(){moved[i]=1;draw()})});
 $('kind').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){kind=b.dataset.v;$('kind').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});draw()})});
 draw();

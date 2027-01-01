@@ -1,0 +1,234 @@
+{
+"하루": {
+"en": "Haru",
+"zh": "Haru",
+"ja": "ハル",
+"ru": "Хару",
+"uz": "Haru",
+"vi": "Haru"
+},
+"시아": {
+"en": "Sia",
+"zh": "Sia",
+"ja": "シア",
+"ru": "Сия",
+"uz": "Sia",
+"vi": "Sia"
+},
+"모아": {
+"en": "Moa",
+"zh": "Moa",
+"ja": "モア",
+"ru": "Моа",
+"uz": "Moa",
+"vi": "Moa"
+},
+"작화선생": {
+"en": "Drawing Teacher",
+"zh": "作画老师",
+"ja": "作画先生",
+"ru": "Учительница рисования",
+"uz": "Rasm ustozi",
+"vi": "Cô giáo vẽ"
+},
+"박사": {
+"en": "Doctor",
+"zh": "博士",
+"ja": "博士",
+"ru": "Доктор",
+"uz": "Doktor",
+"vi": "Tiến sĩ"
+},
+"드로잉 연구실": {
+"en": "Drawing Lab",
+"zh": "绘画实验室",
+"ja": "ドローイング研究室",
+"ru": "Лаборатория рисунка",
+"uz": "Rasm laboratoriyasi",
+"vi": "Phòng thí nghiệm vẽ"
+},
+"소품 특집": {
+"en": "Accessory Special",
+"zh": "小道具特辑",
+"ja": "小物特集",
+"ru": "Спецвыпуск об аксессуарах",
+"uz": "Aksessuarlar maxsus soni",
+"vi": "Chuyên đề phụ kiện"
+},
+"소품": {
+"en": "accessory",
+"zh": "小道具",
+"ja": "小物",
+"ru": "аксессуар",
+"uz": "aksessuar",
+"vi": "phụ kiện"
+},
+"착장 촬영대": {
+"en": "Outfit Studio",
+"zh": "穿搭摄影台",
+"ja": "コーデ撮影台",
+"ru": "Студия нарядов",
+"uz": "Libos studiyasi",
+"vi": "Studio trang phục"
+},
+"소품 촬영대": {
+"en": "Accessory Studio",
+"zh": "小道具摄影台",
+"ja": "小物撮影台",
+"ru": "Студия аксессуаров",
+"uz": "Aksessuar studiyasi",
+"vi": "Studio phụ kiện"
+},
+"촬영대": {
+"en": "studio",
+"zh": "摄影台",
+"ja": "撮影台",
+"ru": "студия",
+"uz": "studiya",
+"vi": "studio"
+},
+"카메라 구도": {
+"en": "Camera angle",
+"zh": "镜头角度",
+"ja": "カメラアングル",
+"ru": "Ракурс камеры",
+"uz": "Kamera rakursi",
+"vi": "Góc máy"
+},
+"강조 구도": {
+"en": "Emphasis framing",
+"zh": "强调构图",
+"ja": "強調の構図",
+"ru": "Акцентная композиция",
+"uz": "Urgʻu kompozitsiyasi",
+"vi": "Bố cục nhấn mạnh"
+},
+"빛의 명암": {
+"en": "Light and shade",
+"zh": "光影明暗",
+"ja": "光の明暗",
+"ru": "Свет и тень",
+"uz": "Yorugʻ-soya",
+"vi": "Sáng tối"
+},
+"기준": {
+"en": "Baseline",
+"zh": "基准",
+"ja": "基準",
+"ru": "Основа",
+"uz": "Asos",
+"vi": "Ảnh gốc"
+},
+"가이드 선": {
+"en": "guide lines",
+"zh": "辅助线",
+"ja": "ガイド線",
+"ru": "направляющие",
+"uz": "yordamchi chiziqlar",
+"vi": "đường dẫn"
+},
+"가이드 선 보기": {
+"en": "Show guide lines",
+"zh": "显示辅助线",
+"ja": "ガイド線を表示",
+"ru": "Показать направляющие",
+"uz": "Yordamchi chiziqlarni koʻrsatish",
+"vi": "Xem đường dẫn"
+},
+"실제 결과": {
+"en": "Actual result",
+"zh": "实际结果",
+"ja": "実際の結果",
+"ru": "Что получилось",
+"uz": "Amaldagi natija",
+"vi": "Kết quả thực tế"
+},
+"프롬프트": {
+"en": "Prompt",
+"zh": "提示词",
+"ja": "プロンプト",
+"ru": "Промпт",
+"uz": "Prompt",
+"vi": "Prompt"
+},
+"구조화된 프롬프트": {
+"en": "Structured prompt",
+"zh": "结构化提示词",
+"ja": "構造化プロンプト",
+"ru": "Структурированный промпт",
+"uz": "Tuzilmali prompt",
+"vi": "Prompt có cấu trúc"
+},
+"인형": {
+"en": "3D doll",
+"zh": "3D 人偶",
+"ja": "3D人形",
+"ru": "3D-кукла",
+"uz": "3D qoʻgʻirchoq",
+"vi": "búp bê 3D"
+},
+"캐릭터 엔진 1부": {
+"en": "Character Engine, Part 1",
+"zh": "角色引擎 第1部",
+"ja": "キャラクターエンジン 第1部",
+"ru": "Движок персонажей, часть 1",
+"uz": "Personaj dvigateli, 1-qism",
+"vi": "Character Engine, Phần 1"
+},
+"평가단": {
+"en": "Jury",
+"zh": "评审团",
+"ja": "審査団",
+"ru": "Жюри",
+"uz": "Hakamlar hayʼati",
+"vi": "Ban giám khảo"
+},
+"확인 퀴즈": {
+"en": "Quick quiz",
+"zh": "确认测验",
+"ja": "確認クイズ",
+"ru": "Проверочный тест",
+"uz": "Tekshiruv testi",
+"vi": "Câu hỏi kiểm tra"
+},
+"가운": {
+"en": "lab coat",
+"zh": "白大褂",
+"ja": "白衣",
+"ru": "халат",
+"uz": "xalat",
+"vi": "áo blouse trắng"
+},
+"밑단": {
+"en": "hem",
+"zh": "下摆",
+"ja": "裾",
+"ru": "подол",
+"uz": "etak cheti",
+"vi": "gấu"
+},
+"매듭": {
+"en": "knot",
+"zh": "结",
+"ja": "結び目",
+"ru": "узел",
+"uz": "tugun",
+"vi": "nút thắt"
+},
+"대표 옷": {
+"en": "Signature outfit",
+"zh": "代表服装",
+"ja": "定番コーデ",
+"ru": "Основной наряд",
+"uz": "Asosiy libos",
+"vi": "Trang phục chính"
+},
+"겹침": {
+"en": "overlap",
+"zh": "重合度",
+"ja": "重なり",
+"ru": "совпадение",
+"uz": "moslik",
+"vi": "độ trùng khớp"
+}
+}

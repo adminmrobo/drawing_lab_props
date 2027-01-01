@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "07_outfit_camera.html", "en": "07_outfit_camera.en.html", "zh": "07_outfit_camera.zh.html", "ja": "07_outfit_camera.ja.html", "uz": "07_outfit_camera.uz.html", "ru": "07_outfit_camera.ru.html", "vi": "07_outfit_camera.vi.html"}, "cur": "zh", "auto": true, "key": "drawing_lab_props_lang", "hosts": [["nav.top .logo", "after"], ["nav.top .row", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第7章 穿搭摄影台 — 绘画实验室 · 小道具特辑</title><meta name="description" content="改变镜头的位置和角度，看看衣服的哪些部分露出、哪些部分被遮住，并把画面直接读成结构化提示词的实验"><meta property="og:type" content="article"><meta property="og:title" content="第7章 穿搭摄影台 — 绘画实验室 · 小道具特辑"><meta property="og:description" content="改变镜头的位置和角度，看看衣服的哪些部分露出、哪些部分被遮住，并把画面直接读成结构化提示词的实验"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_props/assets/img/cover.webp"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_props/07_outfit_camera.zh.html"><meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css"><style>:root{--c-tea:#35507a}.room{scroll-margin-top:64px}.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}@media(max-width:720px){.four{grid-template-columns:minmax(0,1fr)}}
+.four article{border:1px solid #d5dbe2;border-radius:16px;overflow:hidden;background:#fff;min-width:0}.four img{display:block;width:100%;height:auto}.four .tx{padding:10px 14px 12px}.four h4{margin:0 0 2px;font-size:18px}.four p{margin:0 0 6px}.four summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:700}.four .promptbox{margin:0}.four pre{max-height:240px;overflow:auto}
+.got{background:#eef5ff;border-left:4px solid #3b6fc4;padding:6px 10px;border-radius:6px}.fa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}.fa figure{margin:0;border:1px solid #d5dbe2;border-radius:14px;overflow:hidden;background:#fff}.fa img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}.fa figcaption{padding:8px 12px}@media(max-width:800px){.fa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:8px 0}.lg i{display:inline-block;width:20px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}.lg i.d{width:12px;height:12px;border-radius:50%}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.mini a{border:1px solid #d5dbe2;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}.mini img{display:block;width:100%;height:auto}.mini span{display:block;padding:6px 10px 10px;font-weight:700}
+.stu{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:860px){.stu{grid-template-columns:minmax(0,1fr)}}.stu svg{width:100%;height:auto;display:block;border:1px solid #d5dbe2;border-radius:14px;background:#fff}.stu label{display:block;font-weight:700;margin:6px 0}.stu input[type=range]{width:100%;height:36px}.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.seg button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #b9c3cf;background:#fff;font:inherit;cursor:pointer}.seg button[aria-pressed=true]{background:#0b6f6b;color:#fff;border-color:#0b6f6b}.mis li.ok{color:#13733a;font-weight:700}</style><style>.of{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:900px){.of{grid-template-columns:minmax(0,1fr)}}.of-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;align-items:end}.of-two figure{margin:0;border:1px solid #d5dbe2;border-radius:14px;overflow:hidden;background:#fff}.of-two figcaption{padding:6px 10px;font-weight:700;border-top:1px solid #e6eaef}.of-two img,.of-two canvas{display:block;width:100%;height:auto;aspect-ratio:2/3}.of-two canvas{cursor:grab;touch-action:pan-y}.ofb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:10px}@media(max-width:700px){.ofb{grid-template-columns:minmax(0,1fr)}}.of label,.ofc label{display:block;font-weight:700;margin:6px 0}.of input[type=range],.ofc input[type=range]{width:100%;height:36px}.of h3,.ofc h3{margin:14px 0 4px;font-size:17px}.of .seg,.ofc .seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.of .seg button,.ofc .seg button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #b9c3cf;background:#fff;font:inherit;cursor:pointer}.of .seg button[aria-pressed=true],.ofc .seg button[aria-pressed=true]{background:#0b6f6b;color:#fff;border-color:#0b6f6b}#of-map{width:100%;max-width:320px;height:auto;display:block}
+.of-t{width:100%;border-collapse:collapse;font-size:16px;table-layout:fixed}.of-t th{width:7.2em;text-align:left;vertical-align:top}.of-t th,.of-t td{padding:7px 8px;border-bottom:1px solid #e3e8ee}.of-t code{display:block;font-size:13.5px;color:#4a5866;background:none;padding:0;white-space:normal;overflow-wrap:anywhere}.of-t .chg th,.of-t .chg td{background:#fff6d9}.of-t .chg th{box-shadow:inset 4px 0 #d99a00}#of-out pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;color:#222;border:1px solid #d5dbe2;border-radius:12px;padding:12px;font-size:14px;line-height:1.65;margin:0;max-height:620px;overflow:auto}#of-out span{display:inline;border-radius:4px;padding:1px 2px}.s-who{background:#fde7ec}.s-wear{background:#e6f0ff}.s-cam{background:#f6e3f7}.s-see{background:#e0f5ee}.s-shape{background:#fff0c9}.s-ref,.s-style{background:#f1f3f5}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:12px 0 26px}@media(max-width:1000px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}.six article{border:1px solid #d5dbe2;border-radius:14px;overflow:hidden;background:#fff;min-width:0;display:flex;flex-direction:column}.six button{border:0;background:#fff;padding:0;cursor:pointer;font:inherit}.six img{display:block;width:100%;height:auto}.six div{padding:8px 10px 10px;font-size:15px}.six h4{margin:0 0 4px;font-size:16px}.six p{margin:0 0 4px}.six i{font-style:normal;font-weight:700}.six .got{padding:6px 8px;margin:6px 0}.six summary{min-height:40px;line-height:40px;cursor:pointer;font-weight:700}.six .v{color:#0b6f6b}.six .h{color:#b3261e}</style><link rel="alternate" hreflang="ko" href="07_outfit_camera.zh.html"><link rel="alternate" hreflang="en" href="07_outfit_camera.en.html"><link rel="alternate" hreflang="zh-CN" href="07_outfit_camera.zh.html"><link rel="alternate" hreflang="ja" href="07_outfit_camera.ja.html"><link rel="alternate" hreflang="uz" href="07_outfit_camera.uz.html"><link rel="alternate" hreflang="ru" href="07_outfit_camera.ru.html"><link rel="alternate" hreflang="vi" href="07_outfit_camera.vi.html"><link rel="alternate" hreflang="x-default" href="07_outfit_camera.zh.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+</head><body data-root=""><div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.zh.html">绘画实验室 <i>小道具特辑</i></a><div class="links"><a href="#stage">摄影台</a><a href="#six">六个机位</a><a href="#num">用数字看</a><a href="#mis">任务</a></div></div></nav>
+<header class="hero"><div class="wrap"><span class="kicker">第7章 · 实验</span><h1>穿搭摄影台 — 镜头一动，衣服就不一样</h1><p class="lead">同一个人穿着同一套衣服站着。请只移动镜头试试。看得见的衣服和被遮住的衣服会随之改变，画面也会直接写成提示词。</p><p class="byline">文 · Ahn Sangsun（M-Robo 公司 CEO）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 2027-01-01 · v1.6</p></div></header>
+<section><div class="wrap"><h2>今天的课题</h2><div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>小道具已经看够了。今天来拍一整套衣服。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>需要侧面的话，只写&quot;从侧面看的样子&quot;不就行了吗？</div></div><div class="line"><img src="assets/chars/fruitfly_e07.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>那样的话，本该看不见的蝴蝶结有时还是会冒出来。把那个位置能看到什么、看不到什么也写上吧。</div></div><div class="line r"><img src="assets/chars/moa_e12.webp" alt="Moa" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">Moa</b>我的白蝴蝶结在左耳上方。从右边拍就看不见了哦。</div></div></div></div></section>
+<section id="stage" class="room"><div class="wrap"><div class="roomno">第7章 · 摄影台</div><h2>移动镜头，阅读提示词</h2><p>左边的图是作为基准的正面。拖动大图或用下面的按钮移动镜头，与基准不同的行就会标成<b>黄色</b>。</p>
+<div class="ofc"><h3>谁穿了什么</h3><div class="seg" id="of-who"></div><div class="seg" id="of-set"></div></div>
+<div class="of"><div><div class="of-two" id="of-canvas"><figure><img id="of-base" alt="基准：从正面看的样子" src="assets/doll/haru_front.webp" width="600" height="900"><figcaption>基准 · 正面</figcaption></figure><figure><canvas id="gl" tabindex="0" role="img" aria-label="3D 人偶。可拖动或用方向键移动镜头"></canvas><figcaption id="of-say"></figcaption></figure></div><p class="hint" id="of-msg" aria-live="polite"></p><p id="err" hidden></p>
+<h3>镜头位置</h3><div class="seg" id="of-cam"></div><label>横向旋转 <span id="of-v-yaw"></span><input type="range" id="of-yaw" min="-180" max="180" step="5"></label><label>上下 <span id="of-v-pitch"></span><input type="range" id="of-pitch" min="-45" max="80" step="5"></label></div>
+<div><h3 style="margin-top:0">结构化提示词 · <span id="of-n" aria-live="polite"></span></h3><div class="seg" id="of-tab"></div><div id="of-out"></div><p class="seg"><button type="button" id="of-copy">复制文字</button><button type="button" id="of-save">保存 3D 人偶图</button></p><p class="hint">把 3D 人偶图作为第一张参考图，把人物的脸部或正面图作为第二张参考图附上，再输入文字。</p></div></div><div class="ofc ofb"><div><label>距离 <span id="of-v-dist"></span><input type="range" id="of-dist" min="0.6" max="5" step="0.1"></label><h3>取景范围</h3><div class="seg" id="of-shot"></div></div><svg id="of-map" viewBox="0 0 300 148" role="img" aria-label="镜头位置示意图"></svg></div></div></section>
+<section id="six" class="room"><div class="wrap"><div class="roomno">第7章 · 六个机位</div><h2>从六个机位看同一套衣服</h2><p>一次只改一项。前四张只改横向方向，后两张只改高度。点击图片，上面的摄影台就会打开相同的机位。</p><p>成品图是把 <b>3D 人偶图和结构化提示词</b>一起交给 GPT 生成的，收到的 30 张一张不落，全部放在这里。</p><h3>Haru 的代表服装</h3><div class="six"><article><button type="button" data-of="haru|front" aria-label="在摄影台打开 Haru 正面"><img src="assets/img/outfit_haru_front.webp" alt="Haru 的代表服装，正面" width="600" height="900" loading="lazy"></button><div><h4>正面</h4><p><i class="v">可见</i> <span>卫衣帽绳与领口</span>、<span>卷起的裤脚</span>、<span>白大褂敞开的前襟</span>、<span>左口袋</span>、<span>右口袋</span></p><p><i class="h">隐藏</i> <span>白大褂后背</span></p><p><i>形状</i> 保持原有比例</p><p class="got"><b>实际结果</b> 白大褂、卫衣和卷起的裤脚都与 3D 人偶一致。双手被袖子和口袋遮住，看不到。<b>重合度 94%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/haru_front.webp" alt="Haru 3D 人偶，正面" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is her face: copy this face, hair and eyes.
+Character: A woman in her early twenties, waist-long straight pink hair with one thick navy-blue streak down the center of the bangs, two round hair buns, a small ahoge, big blue eyes, no glasses.
+Outfit: a lavender hoodie; blue jeans with rolled-up cuffs; a white open lab coat; lavender sneakers with white toe caps.
+Camera position: directly in front of her.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the two drawstrings and the hood opening; the rolled-up cuffs; the open front edges of the coat; the pocket on her left hip; the pocket on her right hip.
+Hidden from this angle, do not draw: the plain back of the coat.
+Shape change: the outfit keeps its normal proportions.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="haru|q45" aria-label="在摄影台打开 Haru 斜侧 45 度"><img src="assets/img/outfit_haru_q45.webp" alt="Haru 的代表服装，斜侧 45 度" width="600" height="900" loading="lazy"></button><div><h4>斜侧 45 度</h4><p><i class="v">可见</i> <span>卫衣帽绳与领口</span>、<span>卷起的裤脚</span>、<span>白大褂敞开的前襟</span>、<span>左口袋</span></p><p><i>部分</i> <span>右口袋</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>白大褂后背</span></p><p><i>形状</i> 正面变窄，约为正面视角的 71%</p><p class="got"><b>实际结果</b> 左口袋看起来很宽，右口袋只剩细细一条。<b>重合度 88%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/haru_q45.webp" alt="Haru 3D 人偶，斜侧 45 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long straight pink hair with one thick navy-blue streak down the center of the bangs, two round hair buns, a small ahoge, big blue eyes, no glasses.
+Outfit: a lavender hoodie; blue jeans with rolled-up cuffs; a white open lab coat; lavender sneakers with white toe caps.
+Camera position: 45 degrees around toward her left side.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the two drawstrings and the hood opening; the rolled-up cuffs; the open front edges of the coat; the pocket on her left hip.
+Partly visible: the pocket on her right hip, seen at a narrow angle.
+Hidden from this angle, do not draw: the plain back of the coat.
+Shape change: the front of the outfit looks narrower, about 71% of its front-view width, and more of the side of the sleeve shows.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="haru|side" aria-label="在摄影台打开 Haru 左侧 90 度"><img src="assets/img/outfit_haru_side.webp" alt="Haru 的代表服装，左侧 90 度" width="600" height="900" loading="lazy"></button><div><h4>左侧 90 度</h4><p><i class="v">可见</i> <span>卷起的裤脚</span>、<span>左口袋</span></p><p><i class="h">隐藏</i> <span>卫衣帽绳与领口</span>、<span>白大褂敞开的前襟</span>、<span>右口袋</span>、<span>白大褂后背</span></p><p><i>形状</i> 正面只剩细细的边缘</p><p class="got"><b>实际结果</b> 帽绳被遮住，紫色卫衣只剩一条细线。<b>重合度 91%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/haru_side.webp" alt="Haru 3D 人偶，左侧 90 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long straight pink hair with one thick navy-blue streak down the center of the bangs, two round hair buns, a small ahoge, big blue eyes, no glasses.
+Outfit: a lavender hoodie; blue jeans with rolled-up cuffs; a white open lab coat; lavender sneakers with white toe caps.
+Camera position: exactly at her left side.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the rolled-up cuffs; the pocket on her left hip.
+Hidden from this angle, do not draw: the two drawstrings and the hood opening; the open front edges of the coat; the pocket on her right hip; the plain back of the coat.
+Shape change: the outfit is seen as a side profile; front details show only as a thin edge.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="haru|back" aria-label="在摄影台打开 Haru 背面 180 度"><img src="assets/img/outfit_haru_back.webp" alt="Haru 的代表服装，背面 180 度" width="600" height="900" loading="lazy"></button><div><h4>背面 180 度</h4><p><i class="v">可见</i> <span>卷起的裤脚</span></p><p><i>部分</i> <span>白大褂后背</span><span>（被长发遮住一部分）</span></p><p><i class="h">隐藏</i> <span>卫衣帽绳与领口</span>、<span>白大褂敞开的前襟</span>、<span>左口袋</span>、<span>右口袋</span></p><p><i>形状</i> 背部朝向画面</p><p class="got"><b>实际结果</b> 长发几乎盖住了后背，前面的帽绳和口袋都不见了。<b>重合度 94%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/haru_back.webp" alt="Haru 3D 人偶，背面 180 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long straight pink hair with one thick navy-blue streak down the center of the bangs, two round hair buns, a small ahoge, big blue eyes, no glasses.
+Outfit: a lavender hoodie; blue jeans with rolled-up cuffs; a white open lab coat; lavender sneakers with white toe caps.
+Camera position: directly behind her.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the rolled-up cuffs.
+Partly visible: the plain back of the coat, partly covered by her long hair.
+Hidden from this angle, do not draw: the two drawstrings and the hood opening; the open front edges of the coat; the pocket on her left hip; the pocket on her right hip.
+Shape change: the back of the outfit faces the viewer; do not draw front details on the back.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="haru|high" aria-label="在摄影台打开 Haru 俯视 40 度"><img src="assets/img/outfit_haru_high.webp" alt="Haru 的代表服装，俯视 40 度" width="600" height="900" loading="lazy"></button><div><h4>俯视 40 度</h4><p><i class="v">可见</i> <span>卫衣帽绳与领口</span>、<span>卷起的裤脚</span>、<span>白大褂敞开的前襟</span>、<span>左口袋</span>、<span>右口袋</span></p><p><i class="h">隐藏</i> <span>白大褂后背</span></p><p><i>形状</i> 下摆向下弯，肩膀变大，下半身变短</p><p class="got"><b>实际结果</b> 肩膀变大，腿变短了。脸低得没有 3D 人偶那么多，眼睛看得很清楚。<b>重合度 85%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/haru_high.webp" alt="Haru 3D 人偶，俯视 40 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long straight pink hair with one thick navy-blue streak down the center of the bangs, two round hair buns, a small ahoge, big blue eyes, no glasses.
+Outfit: a lavender hoodie; blue jeans with rolled-up cuffs; a white open lab coat; lavender sneakers with white toe caps.
+Camera position: directly in front of her.
+Camera height: 40 degrees above her, looking down.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the two drawstrings and the hood opening; the rolled-up cuffs; the open front edges of the coat; the pocket on her left hip; the pocket on her right hip.
+Hidden from this angle, do not draw: the plain back of the coat.
+Shape change: hems curve downward in the middle, shoulders look larger and the lower half looks shorter.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="haru|low" aria-label="在摄影台打开 Haru 仰视 20 度"><img src="assets/img/outfit_haru_low.webp" alt="Haru 的代表服装，仰视 20 度" width="600" height="900" loading="lazy"></button><div><h4>仰视 20 度</h4><p><i class="v">可见</i> <span>卫衣帽绳与领口</span>、<span>卷起的裤脚</span>、<span>白大褂敞开的前襟</span>、<span>左口袋</span>、<span>右口袋</span></p><p><i class="h">隐藏</i> <span>白大褂后背</span></p><p><i>形状</i> 下摆向上弯，腿变长，头变小</p><p class="got"><b>实际结果</b> 白大褂下摆向上弯，能看到后片的内侧。<b>重合度 93%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/haru_low.webp" alt="Haru 3D 人偶，仰视 20 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long straight pink hair with one thick navy-blue streak down the center of the bangs, two round hair buns, a small ahoge, big blue eyes, no glasses.
+Outfit: a lavender hoodie; blue jeans with rolled-up cuffs; a white open lab coat; lavender sneakers with white toe caps.
+Camera position: directly in front of her.
+Camera height: 20 degrees below her, looking up.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the two drawstrings and the hood opening; the rolled-up cuffs; the open front edges of the coat; the pocket on her left hip; the pocket on her right hip.
+Hidden from this angle, do not draw: the plain back of the coat.
+Shape change: hems curve upward in the middle, legs look longer and the head looks smaller.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article></div><h3>Sia 的代表服装</h3><div class="six"><article><button type="button" data-of="sia|front" aria-label="在摄影台打开 Sia 正面"><img src="assets/img/outfit_sia_front.webp" alt="Sia 的代表服装，正面" width="600" height="900" loading="lazy"></button><div><h4>正面</h4><p><i class="v">可见</i> <span>围裙上片</span>、<span>围裙下片</span>、<span>白色袖口</span>、<span>领口蝴蝶结</span>、<span>银色耳环</span></p><p><i class="h">隐藏</i> <span>垂在腰后的围裙带</span></p><p><i>形状</i> 保持原有比例</p><p class="got"><b>实际结果</b> 围裙和领口蝴蝶结都能看到。耳环只看得到左边一只。<b>重合度 96%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/sia_front.webp" alt="Sia 3D 人偶，正面" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is her face: copy this face, hair and eyes.
+Character: A woman in her early twenties, waist-long straight jet-black hair, bangs swept to one side, calm gray eyes, small silver drop earrings, no headwear, no glasses.
+Outfit: a charcoal long dress with long sleeves, a white collar and white cuffs, ending above the ankles; a white bib apron with ruffled shoulder straps and a ruffled hem; a gray ribbon bow at the collar; charcoal leather loafers.
+Camera position: directly in front of her.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the white apron bib; the white ruffled apron skirt; the white cuffs; the bow at the collar; the silver drop earring on the near ear.
+Hidden from this angle, do not draw: the white apron ties hanging at the back of the waist.
+Shape change: the outfit keeps its normal proportions.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="sia|q45" aria-label="在摄影台打开 Sia 斜侧 45 度"><img src="assets/img/outfit_sia_q45.webp" alt="Sia 的代表服装，斜侧 45 度" width="600" height="900" loading="lazy"></button><div><h4>斜侧 45 度</h4><p><i class="v">可见</i> <span>围裙上片</span>、<span>围裙下片</span>、<span>白色袖口</span>、<span>领口蝴蝶结</span>、<span>银色耳环</span></p><p><i class="h">隐藏</i> <span>垂在腰后的围裙带</span></p><p><i>形状</i> 正面变窄，约为正面视角的 71%</p><p class="got"><b>实际结果</b> 围裙偏到左边，黑衣服的侧面变宽了。<b>重合度 92%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/sia_q45.webp" alt="Sia 3D 人偶，斜侧 45 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long straight jet-black hair, bangs swept to one side, calm gray eyes, small silver drop earrings, no headwear, no glasses.
+Outfit: a charcoal long dress with long sleeves, a white collar and white cuffs, ending above the ankles; a white bib apron with ruffled shoulder straps and a ruffled hem; a gray ribbon bow at the collar; charcoal leather loafers.
+Camera position: 45 degrees around toward her left side.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the white apron bib; the white ruffled apron skirt; the white cuffs; the bow at the collar; the silver drop earring on the near ear.
+Hidden from this angle, do not draw: the white apron ties hanging at the back of the waist.
+Shape change: the front of the outfit looks narrower, about 71% of its front-view width, and more of the side of the sleeve shows.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="sia|side" aria-label="在摄影台打开 Sia 左侧 90 度"><img src="assets/img/outfit_sia_side.webp" alt="Sia 的代表服装，左侧 90 度" width="600" height="900" loading="lazy"></button><div><h4>左侧 90 度</h4><p><i class="v">可见</i> <span>围裙下片</span>、<span>白色袖口</span>、<span>银色耳环</span></p><p><i>部分</i> <span>围裙上片</span><span>（斜向）</span>、<span>垂在腰后的围裙带</span><span>（被长发遮住一部分）</span></p><p><i class="h">隐藏</i> <span>领口蝴蝶结</span></p><p><i>形状</i> 正面只剩细细的边缘</p><p class="got"><b>实际结果</b> 围裙前片和后面的带子同时出现在一张图里，领口蝴蝶结被遮住了。<b>重合度 94%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/sia_side.webp" alt="Sia 3D 人偶，左侧 90 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long straight jet-black hair, bangs swept to one side, calm gray eyes, small silver drop earrings, no headwear, no glasses.
+Outfit: a charcoal long dress with long sleeves, a white collar and white cuffs, ending above the ankles; a white bib apron with ruffled shoulder straps and a ruffled hem; a gray ribbon bow at the collar; charcoal leather loafers.
+Camera position: exactly at her left side.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the white ruffled apron skirt; the white cuffs; the silver drop earring on the near ear.
+Partly visible: the white apron bib, seen at a narrow angle; the white apron ties hanging at the back of the waist, partly covered by her long hair.
+Hidden from this angle, do not draw: the bow at the collar.
+Shape change: the outfit is seen as a side profile; front details show only as a thin edge.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="sia|back" aria-label="在摄影台打开 Sia 背面 180 度"><img src="assets/img/outfit_sia_back.webp" alt="Sia 的代表服装，背面 180 度" width="600" height="900" loading="lazy"></button><div><h4>背面 180 度</h4><p><i class="v">可见</i> <span>白色袖口</span></p><p><i>部分</i> <span>垂在腰后的围裙带</span><span>（被长发遮住一部分）</span></p><p><i class="h">隐藏</i> <span>围裙上片</span>、<span>围裙下片</span>、<span>领口蝴蝶结</span>、<span>银色耳环</span></p><p><i>形状</i> 背部朝向画面</p><p class="got"><b>实际结果</b> 围裙带从长发下面露出来，围裙前片没有画出来。<b>重合度 95%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/sia_back.webp" alt="Sia 3D 人偶，背面 180 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long straight jet-black hair, bangs swept to one side, calm gray eyes, small silver drop earrings, no headwear, no glasses.
+Outfit: a charcoal long dress with long sleeves, a white collar and white cuffs, ending above the ankles; a white bib apron with ruffled shoulder straps and a ruffled hem; a gray ribbon bow at the collar; charcoal leather loafers.
+Camera position: directly behind her.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the white cuffs.
+Partly visible: the white apron ties hanging at the back of the waist, partly covered by her long hair.
+Hidden from this angle, do not draw: the white apron bib; the white ruffled apron skirt; the bow at the collar; the silver drop earring on the near ear.
+Shape change: the back of the outfit faces the viewer; do not draw front details on the back.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="sia|high" aria-label="在摄影台打开 Sia 俯视 40 度"><img src="assets/img/outfit_sia_high.webp" alt="Sia 的代表服装，俯视 40 度" width="600" height="900" loading="lazy"></button><div><h4>俯视 40 度</h4><p><i class="v">可见</i> <span>围裙上片</span>、<span>围裙下片</span>、<span>白色袖口</span>、<span>领口蝴蝶结</span>、<span>银色耳环</span></p><p><i class="h">隐藏</i> <span>垂在腰后的围裙带</span></p><p><i>形状</i> 下摆向下弯，肩膀变大，下半身变短</p><p class="got"><b>实际结果</b> 下摆向下弯成圆弧。裙子比 3D 人偶稍短，也更宽。<b>重合度 88%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/sia_high.webp" alt="Sia 3D 人偶，俯视 40 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long straight jet-black hair, bangs swept to one side, calm gray eyes, small silver drop earrings, no headwear, no glasses.
+Outfit: a charcoal long dress with long sleeves, a white collar and white cuffs, ending above the ankles; a white bib apron with ruffled shoulder straps and a ruffled hem; a gray ribbon bow at the collar; charcoal leather loafers.
+Camera position: directly in front of her.
+Camera height: 40 degrees above her, looking down.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the white apron bib; the white ruffled apron skirt; the white cuffs; the bow at the collar; the silver drop earring on the near ear.
+Hidden from this angle, do not draw: the white apron ties hanging at the back of the waist.
+Shape change: hems curve downward in the middle, shoulders look larger and the lower half looks shorter.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="sia|low" aria-label="在摄影台打开 Sia 仰视 20 度"><img src="assets/img/outfit_sia_low.webp" alt="Sia 的代表服装，仰视 20 度" width="600" height="900" loading="lazy"></button><div><h4>仰视 20 度</h4><p><i class="v">可见</i> <span>围裙上片</span>、<span>围裙下片</span>、<span>白色袖口</span>、<span>领口蝴蝶结</span>、<span>银色耳环</span></p><p><i class="h">隐藏</i> <span>垂在腰后的围裙带</span></p><p><i>形状</i> 下摆向上弯，腿变长，头变小</p><p class="got"><b>实际结果</b> 腿变长，头变小了。<b>重合度 92%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/sia_low.webp" alt="Sia 3D 人偶，仰视 20 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long straight jet-black hair, bangs swept to one side, calm gray eyes, small silver drop earrings, no headwear, no glasses.
+Outfit: a charcoal long dress with long sleeves, a white collar and white cuffs, ending above the ankles; a white bib apron with ruffled shoulder straps and a ruffled hem; a gray ribbon bow at the collar; charcoal leather loafers.
+Camera position: directly in front of her.
+Camera height: 20 degrees below her, looking up.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the white apron bib; the white ruffled apron skirt; the white cuffs; the bow at the collar; the silver drop earring on the near ear.
+Hidden from this angle, do not draw: the white apron ties hanging at the back of the waist.
+Shape change: hems curve upward in the middle, legs look longer and the head looks smaller.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article></div><h3>Moa 的代表服装</h3><div class="six"><article><button type="button" data-of="moa|front" aria-label="在摄影台打开 Moa 正面"><img src="assets/img/outfit_moa_front.webp" alt="Moa 的代表服装，正面" width="600" height="900" loading="lazy"></button><div><h4>正面</h4><p><i class="v">可见</i> <span>前扣与腰带</span>、<span>下摆荷叶边</span>、<span>领口蝴蝶结</span>、<span>开衫前襟</span>、<span>荷叶边发箍</span></p><p><i>部分</i> <span>左耳上方的白蝴蝶结</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>开衫后背</span></p><p><i>形状</i> 保持原有比例</p><p class="got"><b>实际结果</b> 白蝴蝶结在左耳上方。圆领口变成了衬衫领。<b>重合度 94%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/moa_front.webp" alt="Moa 3D 人偶，正面" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is her face: copy this face, hair and eyes.
+Character: A woman in her early twenties, waist-long wavy ash-beige hair, soft bangs, round amber eyes, exactly one white ribbon over her LEFT ear, one white frilled headband, no glasses.
+Outfit: a white apron dress with a waistband and a ruffled hem at mid-calf; a dark red plaid bow tie at the collar; a camel open knit cardigan; brown leather loafers.
+Camera position: directly in front of her.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the front buttons and the waistband; the ruffled hem all around; the bow at the collar; the open button bands of the cardigan; the white frilled headband.
+Partly visible: the white ribbon over her LEFT ear, seen at a narrow angle.
+Hidden from this angle, do not draw: the plain back of the cardigan.
+Shape change: the outfit keeps its normal proportions.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="moa|q45" aria-label="在摄影台打开 Moa 斜侧 45 度"><img src="assets/img/outfit_moa_q45.webp" alt="Moa 的代表服装，斜侧 45 度" width="600" height="900" loading="lazy"></button><div><h4>斜侧 45 度</h4><p><i class="v">可见</i> <span>下摆荷叶边</span>、<span>领口蝴蝶结</span>、<span>开衫前襟</span>、<span>荷叶边发箍</span>、<span>左耳上方的白蝴蝶结</span></p><p><i>部分</i> <span>前扣与腰带</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>开衫后背</span></p><p><i>形状</i> 正面变窄，约为正面视角的 71%</p><p class="got"><b>实际结果</b> 白蝴蝶结比正面时更大、更清晰。<b>重合度 92%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/moa_q45.webp" alt="Moa 3D 人偶，斜侧 45 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long wavy ash-beige hair, soft bangs, round amber eyes, exactly one white ribbon over her LEFT ear, one white frilled headband, no glasses.
+Outfit: a white apron dress with a waistband and a ruffled hem at mid-calf; a dark red plaid bow tie at the collar; a camel open knit cardigan; brown leather loafers.
+Camera position: 45 degrees around toward her left side.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the ruffled hem all around; the bow at the collar; the open button bands of the cardigan; the white frilled headband; the white ribbon over her LEFT ear.
+Partly visible: the front buttons and the waistband, seen at a narrow angle.
+Hidden from this angle, do not draw: the plain back of the cardigan.
+Shape change: the front of the outfit looks narrower, about 71% of its front-view width, and more of the side of the sleeve shows.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="moa|side" aria-label="在摄影台打开 Moa 左侧 90 度"><img src="assets/img/outfit_moa_side.webp" alt="Moa 的代表服装，左侧 90 度" width="600" height="900" loading="lazy"></button><div><h4>左侧 90 度</h4><p><i class="v">可见</i> <span>下摆荷叶边</span>、<span>荷叶边发箍</span>、<span>左耳上方的白蝴蝶结</span></p><p><i class="h">隐藏</i> <span>前扣与腰带</span>、<span>领口蝴蝶结</span>、<span>开衫前襟</span>、<span>开衫后背</span></p><p><i>形状</i> 正面只剩细细的边缘</p><p class="got"><b>实际结果</b> 白蝴蝶结看得最清楚。本该被遮住的领口蝴蝶结也露出了一点点末端。<b>重合度 92%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/moa_side.webp" alt="Moa 3D 人偶，左侧 90 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long wavy ash-beige hair, soft bangs, round amber eyes, exactly one white ribbon over her LEFT ear, one white frilled headband, no glasses.
+Outfit: a white apron dress with a waistband and a ruffled hem at mid-calf; a dark red plaid bow tie at the collar; a camel open knit cardigan; brown leather loafers.
+Camera position: exactly at her left side.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the ruffled hem all around; the white frilled headband; the white ribbon over her LEFT ear.
+Hidden from this angle, do not draw: the front buttons and the waistband; the bow at the collar; the open button bands of the cardigan; the plain back of the cardigan.
+Shape change: the outfit is seen as a side profile; front details show only as a thin edge.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="moa|back" aria-label="在摄影台打开 Moa 背面 180 度"><img src="assets/img/outfit_moa_back.webp" alt="Moa 的代表服装，背面 180 度" width="600" height="900" loading="lazy"></button><div><h4>背面 180 度</h4><p><i class="v">可见</i> <span>下摆荷叶边</span>、<span>荷叶边发箍</span></p><p><i>部分</i> <span>开衫后背</span><span>（被长发遮住一部分）</span>、<span>左耳上方的白蝴蝶结</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>前扣与腰带</span>、<span>领口蝴蝶结</span>、<span>开衫前襟</span></p><p><i>形状</i> 背部朝向画面</p><p class="got"><b>实际结果</b> 白蝴蝶结移到了画面左侧。身体转到了背面，所以它仍然在左耳。<b>重合度 94%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/moa_back.webp" alt="Moa 3D 人偶，背面 180 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long wavy ash-beige hair, soft bangs, round amber eyes, exactly one white ribbon over her LEFT ear, one white frilled headband, no glasses.
+Outfit: a white apron dress with a waistband and a ruffled hem at mid-calf; a dark red plaid bow tie at the collar; a camel open knit cardigan; brown leather loafers.
+Camera position: directly behind her.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the ruffled hem all around; the white frilled headband.
+Partly visible: the plain back of the cardigan, partly covered by her long hair; the white ribbon over her LEFT ear, seen at a narrow angle.
+Hidden from this angle, do not draw: the front buttons and the waistband; the bow at the collar; the open button bands of the cardigan.
+Shape change: the back of the outfit faces the viewer; do not draw front details on the back.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="moa|high" aria-label="在摄影台打开 Moa 俯视 40 度"><img src="assets/img/outfit_moa_high.webp" alt="Moa 的代表服装，俯视 40 度" width="600" height="900" loading="lazy"></button><div><h4>俯视 40 度</h4><p><i class="v">可见</i> <span>前扣与腰带</span>、<span>下摆荷叶边</span>、<span>领口蝴蝶结</span>、<span>开衫前襟</span>、<span>荷叶边发箍</span></p><p><i>部分</i> <span>左耳上方的白蝴蝶结</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>开衫后背</span></p><p><i>形状</i> 下摆向下弯，肩膀变大，下半身变短</p><p class="got"><b>实际结果</b> 开衫和下摆荷叶边向下弯成圆弧。<b>重合度 92%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/moa_high.webp" alt="Moa 3D 人偶，俯视 40 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long wavy ash-beige hair, soft bangs, round amber eyes, exactly one white ribbon over her LEFT ear, one white frilled headband, no glasses.
+Outfit: a white apron dress with a waistband and a ruffled hem at mid-calf; a dark red plaid bow tie at the collar; a camel open knit cardigan; brown leather loafers.
+Camera position: directly in front of her.
+Camera height: 40 degrees above her, looking down.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the front buttons and the waistband; the ruffled hem all around; the bow at the collar; the open button bands of the cardigan; the white frilled headband.
+Partly visible: the white ribbon over her LEFT ear, seen at a narrow angle.
+Hidden from this angle, do not draw: the plain back of the cardigan.
+Shape change: hems curve downward in the middle, shoulders look larger and the lower half looks shorter.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="moa|low" aria-label="在摄影台打开 Moa 仰视 20 度"><img src="assets/img/outfit_moa_low.webp" alt="Moa 的代表服装，仰视 20 度" width="600" height="900" loading="lazy"></button><div><h4>仰视 20 度</h4><p><i class="v">可见</i> <span>前扣与腰带</span>、<span>下摆荷叶边</span>、<span>领口蝴蝶结</span>、<span>开衫前襟</span>、<span>荷叶边发箍</span></p><p><i>部分</i> <span>左耳上方的白蝴蝶结</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>开衫后背</span></p><p><i>形状</i> 下摆向上弯，腿变长，头变小</p><p class="got"><b>实际结果</b> 能稍微看到下摆荷叶边的内侧。<b>重合度 91%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/moa_low.webp" alt="Moa 3D 人偶，仰视 20 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her early twenties, waist-long wavy ash-beige hair, soft bangs, round amber eyes, exactly one white ribbon over her LEFT ear, one white frilled headband, no glasses.
+Outfit: a white apron dress with a waistband and a ruffled hem at mid-calf; a dark red plaid bow tie at the collar; a camel open knit cardigan; brown leather loafers.
+Camera position: directly in front of her.
+Camera height: 20 degrees below her, looking up.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the front buttons and the waistband; the ruffled hem all around; the bow at the collar; the open button bands of the cardigan; the white frilled headband.
+Partly visible: the white ribbon over her LEFT ear, seen at a narrow angle.
+Hidden from this angle, do not draw: the plain back of the cardigan.
+Shape change: hems curve upward in the middle, legs look longer and the head looks smaller.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article></div><h3>作画老师的代表服装</h3><div class="six"><article><button type="button" data-of="teacher|front" aria-label="在摄影台打开作画老师正面"><img src="assets/img/outfit_teacher_front.webp" alt="作画老师的代表服装，正面" width="600" height="900" loading="lazy"></button><div><h4>正面</h4><p><i class="v">可见</i> <span>敞开的领子与前扣</span>、<span>卷起的袖子</span>、<span>腰带扣</span></p><p><i>部分</i> <span>左耳上的黄色铅笔</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>衬衫后背</span>、<span>裤子后片</span></p><p><i>形状</i> 保持原有比例</p><p class="got"><b>实际结果</b> 敞开的领子、腰带扣、左侧的黄色铅笔都能看到。<b>重合度 93%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/teacher_front.webp" alt="作画老师 3D 人偶，正面" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is her face: copy this face, hair and eyes.
+Character: A woman in her late twenties, chin-length dark navy bob with side-swept bangs, narrow gray eyes, a mature face, a yellow pencil tucked behind her LEFT ear, no glasses.
+Outfit: a gray collared button-up shirt with the sleeves rolled up to the elbows, tucked in; charcoal high-waisted tailored slacks with a belt; charcoal leather loafers.
+Camera position: directly in front of her.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the open collar and the front buttons; the rolled-up sleeves; the belt buckle.
+Partly visible: the yellow pencil behind her LEFT ear, seen at a narrow angle.
+Hidden from this angle, do not draw: the plain back of the shirt; the back of the slacks.
+Shape change: the outfit keeps its normal proportions.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="teacher|q45" aria-label="在摄影台打开作画老师斜侧 45 度"><img src="assets/img/outfit_teacher_q45.webp" alt="作画老师的代表服装，斜侧 45 度" width="600" height="900" loading="lazy"></button><div><h4>斜侧 45 度</h4><p><i class="v">可见</i> <span>敞开的领子与前扣</span>、<span>卷起的袖子</span>、<span>左耳上的黄色铅笔</span></p><p><i>部分</i> <span>腰带扣</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>衬衫后背</span>、<span>裤子后片</span></p><p><i>形状</i> 正面变窄，约为正面视角的 71%</p><p class="got"><b>实际结果</b> 腰带扣变窄，铅笔看得更清楚了。<b>重合度 89%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/teacher_q45.webp" alt="作画老师 3D 人偶，斜侧 45 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her late twenties, chin-length dark navy bob with side-swept bangs, narrow gray eyes, a mature face, a yellow pencil tucked behind her LEFT ear, no glasses.
+Outfit: a gray collared button-up shirt with the sleeves rolled up to the elbows, tucked in; charcoal high-waisted tailored slacks with a belt; charcoal leather loafers.
+Camera position: 45 degrees around toward her left side.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the open collar and the front buttons; the rolled-up sleeves; the yellow pencil behind her LEFT ear.
+Partly visible: the belt buckle, seen at a narrow angle.
+Hidden from this angle, do not draw: the plain back of the shirt; the back of the slacks.
+Shape change: the front of the outfit looks narrower, about 71% of its front-view width, and more of the side of the sleeve shows.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="teacher|side" aria-label="在摄影台打开作画老师左侧 90 度"><img src="assets/img/outfit_teacher_side.webp" alt="作画老师的代表服装，左侧 90 度" width="600" height="900" loading="lazy"></button><div><h4>左侧 90 度</h4><p><i class="v">可见</i> <span>卷起的袖子</span>、<span>左耳上的黄色铅笔</span></p><p><i class="h">隐藏</i> <span>敞开的领子与前扣</span>、<span>衬衫后背</span>、<span>腰带扣</span>、<span>裤子后片</span></p><p><i>形状</i> 正面只剩细细的边缘</p><p class="got"><b>实际结果</b> 腰带扣被遮住，铅笔横着显得很长。<b>重合度 89%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/teacher_side.webp" alt="作画老师 3D 人偶，左侧 90 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her late twenties, chin-length dark navy bob with side-swept bangs, narrow gray eyes, a mature face, a yellow pencil tucked behind her LEFT ear, no glasses.
+Outfit: a gray collared button-up shirt with the sleeves rolled up to the elbows, tucked in; charcoal high-waisted tailored slacks with a belt; charcoal leather loafers.
+Camera position: exactly at her left side.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the rolled-up sleeves; the yellow pencil behind her LEFT ear.
+Hidden from this angle, do not draw: the open collar and the front buttons; the plain back of the shirt; the belt buckle; the back of the slacks.
+Shape change: the outfit is seen as a side profile; front details show only as a thin edge.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="teacher|back" aria-label="在摄影台打开作画老师背面 180 度"><img src="assets/img/outfit_teacher_back.webp" alt="作画老师的代表服装，背面 180 度" width="600" height="900" loading="lazy"></button><div><h4>背面 180 度</h4><p><i class="v">可见</i> <span>衬衫后背</span>、<span>卷起的袖子</span>、<span>裤子后片</span></p><p><i>部分</i> <span>左耳上的黄色铅笔</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>敞开的领子与前扣</span>、<span>腰带扣</span></p><p><i>形状</i> 背部朝向画面</p><p class="got"><b>实际结果</b> 能看到衬衫后背和裤子后片，铅笔只露出一点末端。<b>重合度 94%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/teacher_back.webp" alt="作画老师 3D 人偶，背面 180 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her late twenties, chin-length dark navy bob with side-swept bangs, narrow gray eyes, a mature face, a yellow pencil tucked behind her LEFT ear, no glasses.
+Outfit: a gray collared button-up shirt with the sleeves rolled up to the elbows, tucked in; charcoal high-waisted tailored slacks with a belt; charcoal leather loafers.
+Camera position: directly behind her.
+Camera height: level with her body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the plain back of the shirt; the rolled-up sleeves; the back of the slacks.
+Partly visible: the yellow pencil behind her LEFT ear, seen at a narrow angle.
+Hidden from this angle, do not draw: the open collar and the front buttons; the belt buckle.
+Shape change: the back of the outfit faces the viewer; do not draw front details on the back.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="teacher|high" aria-label="在摄影台打开作画老师俯视 40 度"><img src="assets/img/outfit_teacher_high.webp" alt="作画老师的代表服装，俯视 40 度" width="600" height="900" loading="lazy"></button><div><h4>俯视 40 度</h4><p><i class="v">可见</i> <span>敞开的领子与前扣</span>、<span>卷起的袖子</span>、<span>腰带扣</span></p><p><i>部分</i> <span>左耳上的黄色铅笔</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>衬衫后背</span>、<span>裤子后片</span></p><p><i>形状</i> 肩膀变大，下半身变短</p><p class="got"><b>实际结果</b> 肩膀变大，腿变短了。脸低得没有 3D 人偶那么多。<b>重合度 87%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/teacher_high.webp" alt="作画老师 3D 人偶，俯视 40 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her late twenties, chin-length dark navy bob with side-swept bangs, narrow gray eyes, a mature face, a yellow pencil tucked behind her LEFT ear, no glasses.
+Outfit: a gray collared button-up shirt with the sleeves rolled up to the elbows, tucked in; charcoal high-waisted tailored slacks with a belt; charcoal leather loafers.
+Camera position: directly in front of her.
+Camera height: 40 degrees above her, looking down.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the open collar and the front buttons; the rolled-up sleeves; the belt buckle.
+Partly visible: the yellow pencil behind her LEFT ear, seen at a narrow angle.
+Hidden from this angle, do not draw: the plain back of the shirt; the back of the slacks.
+Shape change: shoulders look larger and the lower half looks shorter.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="teacher|low" aria-label="在摄影台打开作画老师仰视 20 度"><img src="assets/img/outfit_teacher_low.webp" alt="作画老师的代表服装，仰视 20 度" width="600" height="900" loading="lazy"></button><div><h4>仰视 20 度</h4><p><i class="v">可见</i> <span>敞开的领子与前扣</span>、<span>卷起的袖子</span>、<span>腰带扣</span></p><p><i>部分</i> <span>左耳上的黄色铅笔</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>衬衫后背</span>、<span>裤子后片</span></p><p><i>形状</i> 腿变长，头变小</p><p class="got"><b>实际结果</b> 腿变长，头变小了。<b>重合度 90%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/teacher_low.webp" alt="作画老师 3D 人偶，仰视 20 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of her: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same woman seen from the front: copy her face, hair, outfit design and colors, but not its camera.
+Character: A woman in her late twenties, chin-length dark navy bob with side-swept bangs, narrow gray eyes, a mature face, a yellow pencil tucked behind her LEFT ear, no glasses.
+Outfit: a gray collared button-up shirt with the sleeves rolled up to the elbows, tucked in; charcoal high-waisted tailored slacks with a belt; charcoal leather loafers.
+Camera position: directly in front of her.
+Camera height: 20 degrees below her, looking up.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the open collar and the front buttons; the rolled-up sleeves; the belt buckle.
+Partly visible: the yellow pencil behind her LEFT ear, seen at a narrow angle.
+Hidden from this angle, do not draw: the plain back of the shirt; the back of the slacks.
+Shape change: legs look longer and the head looks smaller.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The woman is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article></div><h3>博士的代表服装</h3><div class="six"><article><button type="button" data-of="doctor|front" aria-label="在摄影台打开博士正面"><img src="assets/img/outfit_doctor_front.webp" alt="博士的代表服装，正面" width="600" height="900" loading="lazy"></button><div><h4>正面</h4><p><i class="v">可见</i> <span>马甲的 V 字前片</span>、<span>领带</span>、<span>衬衫领</span>、<span>青绿色方框眼镜</span>、<span>白大褂敞开的前襟</span>、<span>左口袋</span>、<span>右口袋</span></p><p><i class="h">隐藏</i> <span>白大褂后背</span></p><p><i>形状</i> 保持原有比例</p><p class="got"><b>实际结果</b> 眼镜、领带、马甲和敞开的白大褂都能看到。白大褂领子的棱角比 3D 人偶更分明。<b>重合度 92%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/doctor_front.webp" alt="博士 3D 人偶，正面" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of him: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is his face: copy this face, hair and eyes.
+Character: An adult man, dark charcoal spiky swept-back hair with one white streak at the front and a small low ponytail, very thick black eyebrows, green eyes, teal-framed rectangular glasses.
+Outfit: a white long-sleeved dress shirt buttoned up to the collar; charcoal straight tailored trousers; a charcoal vest over the shirt; a plain black necktie; a white open lab coat; black leather loafers.
+Camera position: directly in front of him.
+Camera height: level with his body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the V-shaped front of the vest; the black necktie; the white shirt collar; the teal-framed rectangular glasses; the open front edges of the coat; the pocket on his left hip; the pocket on his right hip.
+Hidden from this angle, do not draw: the plain back of the coat.
+Shape change: the outfit keeps its normal proportions.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The man is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="doctor|q45" aria-label="在摄影台打开博士斜侧 45 度"><img src="assets/img/outfit_doctor_q45.webp" alt="博士的代表服装，斜侧 45 度" width="600" height="900" loading="lazy"></button><div><h4>斜侧 45 度</h4><p><i class="v">可见</i> <span>马甲的 V 字前片</span>、<span>领带</span>、<span>衬衫领</span>、<span>青绿色方框眼镜</span>、<span>白大褂敞开的前襟</span>、<span>左口袋</span></p><p><i>部分</i> <span>右口袋</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>白大褂后背</span></p><p><i>形状</i> 正面变窄，约为正面视角的 71%</p><p class="got"><b>实际结果</b> 眼镜远处的镜片变窄，镜腿一直连到耳朵。身体比 3D 人偶稍微苗条一些。<b>重合度 84%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/doctor_q45.webp" alt="博士 3D 人偶，斜侧 45 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of him: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same man seen from the front: copy his face, hair, outfit design and colors, but not its camera.
+Character: An adult man, dark charcoal spiky swept-back hair with one white streak at the front and a small low ponytail, very thick black eyebrows, green eyes, teal-framed rectangular glasses.
+Outfit: a white long-sleeved dress shirt buttoned up to the collar; charcoal straight tailored trousers; a charcoal vest over the shirt; a plain black necktie; a white open lab coat; black leather loafers.
+Camera position: 45 degrees around toward his left side.
+Camera height: level with his body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the V-shaped front of the vest; the black necktie; the white shirt collar; the teal-framed rectangular glasses; the open front edges of the coat; the pocket on his left hip.
+Partly visible: the pocket on his right hip, seen at a narrow angle.
+Hidden from this angle, do not draw: the plain back of the coat.
+Shape change: the front of the outfit looks narrower, about 71% of its front-view width, and more of the side of the sleeve shows.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The man is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="doctor|side" aria-label="在摄影台打开博士左侧 90 度"><img src="assets/img/outfit_doctor_side.webp" alt="博士的代表服装，左侧 90 度" width="600" height="900" loading="lazy"></button><div><h4>左侧 90 度</h4><p><i class="v">可见</i> <span>青绿色方框眼镜</span>、<span>左口袋</span></p><p><i>部分</i> <span>衬衫领</span><span>（斜向）</span></p><p><i class="h">隐藏</i> <span>马甲的 V 字前片</span>、<span>领带</span>、<span>白大褂敞开的前襟</span>、<span>右口袋</span>、<span>白大褂后背</span></p><p><i>形状</i> 正面只剩细细的边缘</p><p class="got"><b>实际结果</b> 镜腿和扎起的头发看得很清楚。本该被遮住的领带和马甲也露出了一点细边。<b>重合度 85%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/doctor_side.webp" alt="博士 3D 人偶，左侧 90 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of him: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same man seen from the front: copy his face, hair, outfit design and colors, but not its camera.
+Character: An adult man, dark charcoal spiky swept-back hair with one white streak at the front and a small low ponytail, very thick black eyebrows, green eyes, teal-framed rectangular glasses.
+Outfit: a white long-sleeved dress shirt buttoned up to the collar; charcoal straight tailored trousers; a charcoal vest over the shirt; a plain black necktie; a white open lab coat; black leather loafers.
+Camera position: exactly at his left side.
+Camera height: level with his body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the teal-framed rectangular glasses; the pocket on his left hip.
+Partly visible: the white shirt collar, seen at a narrow angle.
+Hidden from this angle, do not draw: the V-shaped front of the vest; the black necktie; the open front edges of the coat; the pocket on his right hip; the plain back of the coat.
+Shape change: the outfit is seen as a side profile; front details show only as a thin edge.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The man is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="doctor|back" aria-label="在摄影台打开博士背面 180 度"><img src="assets/img/outfit_doctor_back.webp" alt="博士的代表服装，背面 180 度" width="600" height="900" loading="lazy"></button><div><h4>背面 180 度</h4><p><i class="v">可见</i> <span>白大褂后背</span></p><p><i class="h">隐藏</i> <span>马甲的 V 字前片</span>、<span>领带</span>、<span>衬衫领</span>、<span>青绿色方框眼镜</span>、<span>白大褂敞开的前襟</span>、<span>左口袋</span>、<span>右口袋</span></p><p><i>形状</i> 背部朝向画面</p><p class="got"><b>实际结果</b> 眼镜和领带被遮住，只能看到白大褂后背。头发上的白色条纹比 3D 人偶更往后脑勺下方延伸。<b>重合度 91%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/doctor_back.webp" alt="博士 3D 人偶，背面 180 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of him: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same man seen from the front: copy his face, hair, outfit design and colors, but not its camera.
+Character: An adult man, dark charcoal spiky swept-back hair with one white streak at the front and a small low ponytail, very thick black eyebrows, green eyes, teal-framed rectangular glasses.
+Outfit: a white long-sleeved dress shirt buttoned up to the collar; charcoal straight tailored trousers; a charcoal vest over the shirt; a plain black necktie; a white open lab coat; black leather loafers.
+Camera position: directly behind him.
+Camera height: level with his body.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the plain back of the coat.
+Hidden from this angle, do not draw: the V-shaped front of the vest; the black necktie; the white shirt collar; the teal-framed rectangular glasses; the open front edges of the coat; the pocket on his left hip; the pocket on his right hip.
+Shape change: the back of the outfit faces the viewer; do not draw front details on the back.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The man is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="doctor|high" aria-label="在摄影台打开博士俯视 40 度"><img src="assets/img/outfit_doctor_high.webp" alt="博士的代表服装，俯视 40 度" width="600" height="900" loading="lazy"></button><div><h4>俯视 40 度</h4><p><i class="v">可见</i> <span>马甲的 V 字前片</span>、<span>领带</span>、<span>衬衫领</span>、<span>青绿色方框眼镜</span>、<span>白大褂敞开的前襟</span>、<span>左口袋</span>、<span>右口袋</span></p><p><i class="h">隐藏</i> <span>白大褂后背</span></p><p><i>形状</i> 下摆向下弯，肩膀变大，下半身变短</p><p class="got"><b>实际结果</b> 从镜框上方能看到眼睛，肩膀变大，腿变短了。<b>重合度 88%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/doctor_high.webp" alt="博士 3D 人偶，俯视 40 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of him: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same man seen from the front: copy his face, hair, outfit design and colors, but not its camera.
+Character: An adult man, dark charcoal spiky swept-back hair with one white streak at the front and a small low ponytail, very thick black eyebrows, green eyes, teal-framed rectangular glasses.
+Outfit: a white long-sleeved dress shirt buttoned up to the collar; charcoal straight tailored trousers; a charcoal vest over the shirt; a plain black necktie; a white open lab coat; black leather loafers.
+Camera position: directly in front of him.
+Camera height: 40 degrees above him, looking down.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the V-shaped front of the vest; the black necktie; the white shirt collar; the teal-framed rectangular glasses; the open front edges of the coat; the pocket on his left hip; the pocket on his right hip.
+Hidden from this angle, do not draw: the plain back of the coat.
+Shape change: hems curve downward in the middle, shoulders look larger and the lower half looks shorter.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The man is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article><article><button type="button" data-of="doctor|low" aria-label="在摄影台打开博士仰视 20 度"><img src="assets/img/outfit_doctor_low.webp" alt="博士的代表服装，仰视 20 度" width="600" height="900" loading="lazy"></button><div><h4>仰视 20 度</h4><p><i class="v">可见</i> <span>马甲的 V 字前片</span>、<span>领带</span>、<span>衬衫领</span>、<span>青绿色方框眼镜</span>、<span>白大褂敞开的前襟</span>、<span>左口袋</span>、<span>右口袋</span></p><p><i class="h">隐藏</i> <span>白大褂后背</span></p><p><i>形状</i> 下摆向上弯，腿变长，头变小</p><p class="got"><b>实际结果</b> 白大褂下摆向上弯，能看到后片的内侧。<b>重合度 89%</b></p><details><summary>查看 3D 人偶</summary><img src="assets/doll/doctor_low.webp" alt="博士 3D 人偶，仰视 20 度" width="600" height="900" loading="lazy"></details><details><summary>提示词</summary><div class="promptbox" style="padding:0"><pre style="max-height:260px;overflow:auto;white-space:pre-wrap">Illustration, vertical 2:3.
+Reference image 1 is a plain 3D mannequin of him: follow its pose, body direction, outfit shapes and camera. Do not copy its simple 3D look. Reference image 2 is the same man seen from the front: copy his face, hair, outfit design and colors, but not its camera.
+Character: An adult man, dark charcoal spiky swept-back hair with one white streak at the front and a small low ponytail, very thick black eyebrows, green eyes, teal-framed rectangular glasses.
+Outfit: a white long-sleeved dress shirt buttoned up to the collar; charcoal straight tailored trousers; a charcoal vest over the shirt; a plain black necktie; a white open lab coat; black leather loafers.
+Camera position: directly in front of him.
+Camera height: 20 degrees below him, looking up.
+Camera distance: about 4.8 meters away.
+Framing: full body from head to toe.
+Visible: the V-shaped front of the vest; the black necktie; the white shirt collar; the teal-framed rectangular glasses; the open front edges of the coat; the pocket on his left hip; the pocket on his right hip.
+Hidden from this angle, do not draw: the plain back of the coat.
+Shape change: hems curve upward in the middle, legs look longer and the head looks smaller.
+Style: clean modern anime illustration, crisp line art, soft cel shading. Background: plain white. Light: soft even daylight.
+One person, one picture. The man is an adult, about 7 heads tall.
+No text, letters, numbers or logos in the image.</pre><button type="button" class="btn copybtn">复制</button> <span class="hint"></span></div></details></div></article></div><h3>图片有多贴近 3D 人偶</h3><div class="tbl"><table><thead><tr><th>正面</th><th>斜侧 45 度</th><th>左侧 90 度</th><th>背面 180 度</th><th>俯视 40 度</th><th>仰视 20 度</th><th>全部</th></tr></thead><tbody><tr><td>94%</td><td>89%</td><td>90%</td><td>94%</td><td>88%</td><td>91%</td><td><b>91%</b></td></tr></tbody></table></div><p>重合度是把身高和中心对齐之后，用<b>重叠的面积 ÷ 两者合起来的面积</b>算出来的。100% 表示轮廓完全相同。30 张图在 84~96% 之间，平均来看俯视图最低。看起来是因为 AI 没有把脸低到那么多，还稍微修改了身体比例。</p>
+<div class="limit"><b>注意</b> — 每个机位只生成了一张，重新生成的话数字可能会变。我们没有和不给 3D 人偶图、只给文字的结果做比较，所以不能只凭这些数字就说是结构化提示词的效果。</div><div class="limit"><b>注意</b> — 可见与隐藏是事先为每件衣服定好位置和角度后计算出来的。手臂或头发造成的遮挡并没有全部算进去，请和 3D 人偶图一起确认。</div></div></section>
+<section class="room" id="num"><div class="wrap"><div class="roomno">第7章 · 用数字看</div><h2>转到侧面，围裙会变窄多少</h2><div class="box"><p>把宽 30 cm 的围裙想成一块平板。镜头越往侧面转，平板就越斜，看起来也越窄。</p><ul><li>正面：30 × cos 0° = 30 cm</li><li>45 度：30 × cos 45° ≈ 30 × 0.71 ≈ 21 cm</li><li>60 度：30 × cos 60° = 30 × 0.5 = 15 cm</li><li>90 度：30 × cos 90° = 0 cm。平板变成一条线，而真实的围裙只能看到包住身体的那一部分。</li></ul><p><b>从上方看也一样。</b>长 80 cm 的裙子从上方 40 度看，80 × cos 40° ≈ 80 × 0.77 ≈ 61 cm，看起来会变短。</p><p><b>写成公式</b> 看到的长度 = 实际长度 × cos(转过的角度)</p></div>
+<div class="quiz" data-ans="1"><div class="qq">确认测验 — 从右侧拍 Moa。提示词里一定要写什么？</div><div class="opts"><button type="button">把白蝴蝶结画得更大</button><button type="button">白蝴蝶结在这个角度看不见</button><button type="button">把白蝴蝶结移到右耳</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>蝴蝶结在左耳上方，从右侧看会被头挡住。把看不见的东西写出来，有助于减少 AI 把蝴蝶结画到另一侧的情况。</span><span class="qno" hidden>只是移动了镜头，蝴蝶结的位置并没有变。想一想从右侧能不能看到左耳。</span></div></div></section>
+<section id="mis"><div class="wrap"><h2>任务</h2><ol class="mis" id="of-mis"><li>拍 Moa 的侧面，同时让白蝴蝶结看得见 <span>— 未完成</span></li><li>找到能同时看到 Sia 围裙前片和腰后带子的机位 <span>— 未完成</span></li><li>以超过 15 度的角度仰视 Haru，同时拍到白大褂和裤脚 <span>— 未完成</span></li><li>只拍博士胸部以上，转动超过 40 度，同时让眼镜和领带都看得见 <span>— 未完成</span></li></ol><p class="hint">要在摄影台亲手操作才能通过。</p><div class="talk"><div class="line"><img src="assets/chars/jupanbot_e20.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>还要写一行看不见的东西，这我可没想到。</div></div><div class="line"><img src="assets/chars/fruitfly_e08.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>看不见的和看得见的一样重要哦。</div></div><div class="line"><img src="assets/chars/doctor_e16.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>从侧面拍，我的领带就藏到白大褂里了。眼镜倒是一直都在。</div></div></div><div class="next"><a href="06_studio.zh.html">← 第6章 小道具摄影台</a><a href="https://adminmrobo.github.io/drawing_lab_engine_part01/index.zh.html">角色引擎 第1部：连姿势和表情也能换 →</a></div></div></section>
+<section id="kg"><div class="wrap"><h2>知识索引 — 在本页查找</h2><p class="muted">这里汇总了本页的概念和方法。可以搜索，也可以跳回正文。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>本体·文献包 — 把本页内容下载为文件</h2><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "07_outfit_camera.zh.html", "series": "드로잉 연구실 · 소품 특집", "nodes": [{"id": "lab:concept/visible-side", "type": "Concept", "label": {"ko": "카메라 쪽 면만 보인다", "en": "Visible side", "zh": "只看得见朝向镜头的面"}, "page": "07_outfit_camera.zh.html", "anchor": "#six", "definition": {"ko": "옷의 자리와 카메라 방향의 차이가 한계 각도를 넘으면 그 부분은 숨는다", "zh": "衣服所在位置与镜头方向的夹角超过极限角度时，那一部分就会被遮住"}, "source": "lab:work/drawing_lab_props"}, {"id": "lab:concept/outfit-width", "type": "Concept", "label": {"ko": "돌리면 좁아지는 옷", "en": "Foreshortened garment", "zh": "一转就变窄的衣服"}, "page": "07_outfit_camera.zh.html", "anchor": "#num", "definition": {"ko": "보이는 길이 = 실제 길이 × cos(돌아간 각도)", "zh": "看到的长度 = 实际长度 × cos(转过的角度)"}, "source": "lab:work/drawing_lab_props"}, {"id": "lab:method/structured-prompt", "type": "Method", "label": {"ko": "구조화된 프롬프트", "en": "Structured prompt", "zh": "结构化提示词"}, "page": "07_outfit_camera.zh.html", "anchor": "#stage", "definition": {"ko": "카메라, 옷, 보이는 것, 숨는 것, 모양 변화를 줄마다 나눠 적는다", "zh": "把镜头、衣服、可见部分、隐藏部分和形状变化分行写出来"}, "source": "lab:work/drawing_lab_props"}], "edges": [{"s": "lab:concept/visible-side", "p": "usedIn", "o": "lab:method/structured-prompt"}, {"s": "lab:concept/outfit-width", "p": "usedIn", "o": "lab:method/structured-prompt"}]}</script><script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:concept/visible-side", "@type": "Concept", "skos:prefLabel": [{"@value": "카메라 쪽 면만 보인다", "@language": "ko"}, {"@value": "Visible side", "@language": "en"}], "skos:definition": "옷의 자리와 카메라 방향의 차이가 한계 각도를 넘으면 그 부분은 숨는다", "schema:url": "https://adminmrobo.github.io/drawing_lab_props/07_outfit_camera.zh.html#six"}, {"@id": "urn:lab:concept/outfit-width", "@type": "Concept", "skos:prefLabel": [{"@value": "돌리면 좁아지는 옷", "@language": "ko"}, {"@value": "Foreshortened garment", "@language": "en"}], "skos:definition": "보이는 길이 = 실제 길이 × cos(돌아간 각도)", "schema:url": "https://adminmrobo.github.io/drawing_lab_props/07_outfit_camera.zh.html#num"}, {"@id": "urn:lab:method/structured-prompt", "@type": "Method", "skos:prefLabel": [{"@value": "구조화된 프롬프트", "@language": "ko"}, {"@value": "Structured prompt", "@language": "en"}], "skos:definition": "카메라, 옷, 보이는 것, 숨는 것, 모양 변화를 줄마다 나눠 적는다", "schema:url": "https://adminmrobo.github.io/drawing_lab_props/07_outfit_camera.zh.html#stage"}]}</script><script type="application/json" id="refs-csl">[{"id": "lambert_1760", "title": "Photometria (Lambert’s cosine law)", "author": "Johann Heinrich Lambert", "year": 1760, "note": "2장: 면의 밝기 = cos(각도)"}, {"id": "fresnel_reflection", "title": "Law of reflection (들어온 각 = 나간 각)", "author": "기하광학의 기본 법칙", "year": "", "note": "6장: 렌즈 반사가 보이는 각도"}]</script><script type="application/json" id="page-meta">{"title": "07_outfit_camera.zh.html", "series": "绘画实验室 · 小道具特辑", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2027-01-01", "version": "v1.6", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "드로잉 연구실 · 소품 특집", "language": ["zh"], "translationOf": "07_outfit_camera.zh.html"}</script>
+<footer><div class="wrap"><h3>出处与说明</h3><p>面的亮度依据朗伯余弦定律（1760），镜片反光依据反射定律（入射角 = 反射角）。把画面分成三份的方法是常用的参考，并不是必须遵守的规则。</p>
+<p>辅助线是表示方向的示意图。角度、大小和分数都是为了说明原理的示例值，评审团的分数并不是对实际图片的评价。</p>
+<p>未经著作权人 Ahn Sangsun 许可，不得使用角色的名字、设定和图片。角色图片：<a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>文 · Ahn Sangsun（M-Robo 公司 CEO）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 2027-01-01 · v1.6</p><p><a href="index.zh.html">目录</a> · <a href="01_haru.zh.html">第1章 Haru</a> · <a href="02_sia.zh.html">第2章 Sia</a> · <a href="03_moa.zh.html">第3章 Moa</a> · <a href="04_doctor.zh.html">第4章 博士</a> · <a href="05_teacher.zh.html">第5章 作画老师</a> · <a href="06_studio.zh.html">第6章 摄影台</a> · <a href="07_outfit_camera.zh.html">第7章 穿搭摄影台</a> · <a href="https://github.com/adminmrobo/drawing_lab_props">仓库</a></p></div></footer><script src="assets/panels.zh.js"></script><script src="../drawing_lab_engine_part01/cast.js"></script><script src="../drawing_lab_engine_part01/cast_doctor.js"></script><script src="assets/i18n/zh.js"></script><script src="assets/outfit.js"></script></body></html>
