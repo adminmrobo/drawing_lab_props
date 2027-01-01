@@ -22,5 +22,11 @@
  "teacher_high": 87,
  "teacher_low": 90,
  "teacher_q45": 89,
- "teacher_side": 89
+ "teacher_side": 89,
+ "doctor_back": 91,
+ "doctor_front": 92,
+ "doctor_high": 88,
+ "doctor_low": 89,
+ "doctor_q45": 84,
+ "doctor_side": 85
 }

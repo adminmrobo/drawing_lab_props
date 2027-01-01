@@ -11,7 +11,7 @@ SITE='https://adminmrobo.github.io/drawing_lab_props/'; REPO='https://github.com
 S1='https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/'; L15='https://adminmrobo.github.io/drawing_lab_15/'
 ENG='https://adminmrobo.github.io/drawing_lab_engine_part01/'
 AU='https://adminmrobo.github.io/who_am_i/who_am_i.html'; CR='https://github.com/adminmrobo/fruitfly-lab-expressions'
-SER='드로잉 연구실 · 소품 특집'; DATE='2027-01-01'; VER='v1.4'
+SER='드로잉 연구실 · 소품 특집'; DATE='2027-01-01'; VER='v1.5'
 NM=dict(doctor='박사',haru='하루',sia='시아',moa='모아',teacher='작화선생',jupanbot='주판봇',fruitfly='초파리 연구원',x1='X1',x2='X2',x3='X3')
 CL=dict(doctor='doc',haru='asst',sia='sia',moa='moa',teacher='tea',jupanbot='robo',fruitfly='fly',x1='x',x2='x',x3='x')
 FACE=dict(haru=('haru','e01'),sia=('sia','e13'),moa=('moa','e12'),doc=('doctor','e13'),tea=('teacher','e01'))
