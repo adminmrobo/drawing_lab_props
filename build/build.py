@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""소품 특집 빌드: python3 build/build.py → 목차, 1~5장, 6장(촬영대), docs/image_requests/jobs.jsonl
+"""소품 특집 빌드: python3 build/build.py → 목차, 1~5장, 6장(촬영대), 7장(착장 촬영대), docs/image_requests/jobs.jsonl
 그림 assets/img/<키>.webp 가 있으면 그림을 먼저 보이고 가이드 선은 아래에 둔다. 없으면 가이드 선만 보인다."""
 import os, json, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -9,8 +9,9 @@ from results import NOTES, REDO
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); E=html.escape
 SITE='https://adminmrobo.github.io/drawing_lab_props/'; REPO='https://github.com/adminmrobo/drawing_lab_props'
 S1='https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/'; L15='https://adminmrobo.github.io/drawing_lab_15/'
+ENG='https://adminmrobo.github.io/drawing_lab_engine_part01/'
 AU='https://adminmrobo.github.io/who_am_i/who_am_i.html'; CR='https://github.com/adminmrobo/fruitfly-lab-expressions'
-SER='드로잉 연구실 · 소품 특집'; DATE='2027-01-01'; VER='v1.1'
+SER='드로잉 연구실 · 소품 특집'; DATE='2027-01-01'; VER='v1.2'
 NM=dict(doctor='박사',haru='하루',sia='시아',moa='모아',teacher='작화선생',jupanbot='주판봇',fruitfly='초파리 연구원',x1='X1',x2='X2',x3='X3')
 CL=dict(doctor='doc',haru='asst',sia='sia',moa='moa',teacher='tea',jupanbot='robo',fruitfly='fly',x1='x',x2='x',x3='x')
 FACE=dict(haru=('haru','e01'),sia=('sia','e13'),moa=('moa','e12'),doc=('doctor','e13'),tea=('teacher','e01'))
@@ -37,7 +38,7 @@ def head(t,d,path,links):
 REFS=[dict(id='lambert_1760',title='Photometria (Lambert’s cosine law)',author='Johann Heinrich Lambert',year=1760,note='2장: 면의 밝기 = cos(각도)'),
       dict(id='fresnel_reflection',title='Law of reflection (들어온 각 = 나간 각)',author='기하광학의 기본 법칙',year=0,note='6장: 렌즈 반사가 보이는 각도')]
 def foot():
-    nav=' · '.join(['<a href="index.html">목차</a>']+[f'<a href="{WHO[w]["file"]}">{WHO[w]["no"]}장 {WHO[w]["name"]}</a>' for w in ORD]+['<a href="06_studio.html">6장 촬영대</a>',f'<a href="{REPO}">저장소</a>'])
+    nav=' · '.join(['<a href="index.html">목차</a>']+[f'<a href="{WHO[w]["file"]}">{WHO[w]["no"]}장 {WHO[w]["name"]}</a>' for w in ORD]+['<a href="06_studio.html">6장 촬영대</a>','<a href="07_outfit_camera.html">7장 착장 촬영대</a>',f'<a href="{REPO}">저장소</a>'])
     return f'''<footer><div class="wrap"><h3>출처와 안내</h3><p>면의 밝기는 람베르트의 코사인 법칙(1760), 렌즈 반사는 반사의 법칙(들어온 각 = 나간 각)을 따랐습니다. 화면을 셋으로 나누는 법은 널리 쓰이는 길잡이이며 꼭 지켜야 하는 규칙은 아닙니다.</p>
 <p>가이드 선은 방향을 보이는 약도입니다. 각도, 크기, 점수는 원리를 보이기 위한 예시값이며, 평가단 점수는 실제 그림을 평가한 값이 아닙니다.</p>
 <p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="{CR}">fruitfly-lab-expressions</a>.</p>
@@ -111,7 +112,7 @@ def chapter(w):
     s+=kg(W['file'],nodes,[(f'concept/num-{w}','usedIn',f'application/{pr[0]}') for pr in ps]+[('method/one-change','usedIn',f'application/{pr[0]}') for pr in ps])+foot()+'</body></html>'
     open(f"{ROOT}/{W['file']}",'w').write(s)
 def index():
-    s=head(SER+' — 작은 물건을 주인공으로','하루·시아·모아·박사·작화선생의 소품 20개를 카메라 구도, 강조 구도, 빛의 명암으로 하나씩 바꿔 보는 연구실','index.html',[('#list','소품 20개'),('#how','보는 법'),('06_studio.html','촬영대')])
+    s=head(SER+' — 작은 물건을 주인공으로','하루·시아·모아·박사·작화선생의 소품 20개를 카메라 구도, 강조 구도, 빛의 명암으로 하나씩 바꿔 보는 연구실','index.html',[('#list','소품 20개'),('#how','보는 법'),('06_studio.html','소품 촬영대'),('07_outfit_camera.html','착장 촬영대')])
     if os.path.exists(ROOT+'/assets/img/cover.webp'): s+='<div class="cover"><div class="frame"><img class="art" src="assets/img/cover.webp" alt="소품 촬영대 앞에 모인 연구실 식구들" width="1600" height="900"></div></div>'
     s+=f'''<header class="hero"><div class="wrap"><span class="kicker">드로잉 연구실 · 소품 특집</span><h1>작은 물건을 주인공으로</h1><p class="lead">안경, 넥타이, 리본, 귀걸이, 운동화. 늘 곁에 있지만 그림에서는 묻히기 쉬운 소품 20개를 카메라, 배치, 빛으로 살려 봅니다.</p><p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AU}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap"><div class="three"><h2>처음 오신 분께 — 세 줄로 먼저 보기</h2><ul><li><b>무엇을</b>: 다섯 사람의 소품을 네 장씩, 모두 80장으로 봅니다.</li><li><b>왜 중요한가</b>: 소품은 작아서 구도와 빛이 조금만 달라져도 차이가 크게 보입니다. 원리를 익히기에 좋습니다.</li><li><b>작업에서는</b>: 장면마다 붙은 프롬프트를 복사해 직접 만들고, 확인할 것 세 가지로 점검합니다.</li></ul></div>
@@ -121,7 +122,7 @@ def index():
 <section id="list"><div class="wrap"><h2>소품 20개</h2>'''
     for w in ORD:
         W=WHO[w]; s+=f'<h3 style="margin-top:26px">{face(*FACE[w])} <a href="{W["file"]}">{W["no"]}장 {E(CH[w]["title"])}</a></h3><div class="mini">'+''.join(f'<a href="{W["file"]}#{p[0]}"><img src="'+(f'assets/img/{p[0]}_base.webp' if os.path.exists(f"{ROOT}/assets/img/{p[0]}_base.webp") else f'assets/guide/{p[0]}_base.svg')+f'" alt="" width="600" height="400" loading="lazy"><span>{E(p[1])}</span></a>' for p in P[w])+'</div>'
-    s+=f'''</div></section><section><div class="wrap"><figure class="art" style="margin:0"><img src="assets/img/group.webp" alt="자기 소품을 들어 보이는 하루, 시아, 박사, 작화선생, 모아" width="1200" height="800" loading="lazy"><figcaption>오늘의 모델 다섯 사람</figcaption></figure></div></section><section><div class="wrap"><h2>6장 소품 촬영대</h2><p>카메라, 크기와 자리, 빛을 직접 움직이며 박사의 안경을 찍어 봅니다.</p><div class="next"><a href="06_studio.html">촬영대로 가기 →</a></div></div></section>
+    s+=f'''</div></section><section><div class="wrap"><figure class="art" style="margin:0"><img src="assets/img/group.webp" alt="자기 소품을 들어 보이는 하루, 시아, 박사, 작화선생, 모아" width="1200" height="800" loading="lazy"><figcaption>오늘의 모델 다섯 사람</figcaption></figure></div></section><section><div class="wrap"><h2>6장 소품 촬영대</h2><p>카메라, 크기와 자리, 빛을 직접 움직이며 박사의 안경을 찍어 봅니다.</p><div class="next"><a href="06_studio.html">촬영대로 가기 →</a></div></div></section><section id="outfit"><div class="wrap"><h2>7장 착장 촬영대</h2><p>소품을 넘어 옷 한 벌을 통째로 찍습니다. 입체 인형의 둘레로 카메라를 옮기면 보이는 옷과 숨는 옷이 바뀌고, 그 화면이 바로 구조화된 프롬프트로 적힙니다.</p><div class="mini" style="max-width:760px">'''+''.join(f'<a href="07_outfit_camera.html"><img src="assets/doll/{k}.webp" alt="" width="600" height="900" loading="lazy"><span>{t}</span></a>' for k,t in [("moa_front","정면"),("moa_q45","비스듬히"),("moa_side","왼쪽 옆"),("moa_back","뒤")])+f'''</div><div class="next"><a href="07_outfit_camera.html">착장 촬영대로 가기 →</a></div></div></section>
 <section><div class="wrap"><h2>함께 보면 좋은 편</h2><ul><li><a href="{S1}02_light.html">구조 먼저 2부 · 빛과 그림자</a>: 밝기와 그림자의 기초</li><li><a href="{S1}appendix_curvature_folds.html">특별편 · 천의 기하학</a>: 옷에 주름이 생기는 까닭</li><li><a href="{L15}">드로잉 연구실 15 · 카메라 앵글 편</a>: 사람을 찍는 카메라</li></ul></div></section>
 '''
     s+=kg('index.html',[('method/one-change','Method','한 번에 하나만 바꾸기','Change one thing at a time','#how','기준에서 카메라, 배치, 빛 가운데 하나만 바꿔 비교한다'),('method/camera','Method','카메라 구도','Camera angle','#how','카메라의 방향과 높이만 옮긴다'),('method/emphasis','Method','강조 구도','Emphasis by framing and focus','#how','크기, 자리, 초점으로 눈길을 소품에 모은다'),('method/light','Method','빛의 명암','Light and shade','#how','빛의 방향으로 재질과 부피를 보인다')],[('method/one-change','explains','method/camera'),('method/one-change','explains','method/emphasis'),('method/one-change','explains','method/light')])+foot()+'</body></html>'
@@ -133,7 +134,7 @@ def studio():
 <div class="seg" id="kind"><button type="button" data-v="round" aria-pressed="true">둥근 안경</button><button type="button" data-v="rect" aria-pressed="false">청록 사각 안경</button></div>
 <label>카메라 옆 회전 <span id="v-yaw"></span><input type="range" id="yaw" min="-75" max="75" step="5" value="0"></label><label>카메라 높이 <span id="v-pit"></span><input type="range" id="pit" min="-45" max="45" step="5" value="0"></label><label>화면 속 크기 <span id="v-siz"></span><input type="range" id="siz" min="20" max="90" step="2" value="50"></label><label>가로 자리 <span id="v-px"></span><input type="range" id="px" min="20" max="80" step="1" value="50"></label><label>빛의 옆 방향 <span id="v-lit"></span><input type="range" id="lit" min="-80" max="80" step="5" value="0"></label></div></div></div></section>
 <section id="mis"><div class="wrap"><h2>미션</h2><ol class="mis" id="ml"><li>둥근 렌즈의 폭을 정확히 절반으로 만들기 <span>— 아직</span></li><li>안경을 정면에서 찍으면서 반사로 눈이 가려지지 않게 하기 <span>— 아직</span></li><li>안경을 화면 너비의 40% 이하로 두고, 셋으로 나눈 세로선에 맞추기 <span>— 아직</span></li></ol><p class="hint">직접 움직여야 통과합니다.</p></div></section>
-<section id="note"><div class="wrap"><h2>읽는 법</h2><div class="box"><ul><li><b>렌즈 폭</b>: 옆으로 60° 돌리면 cos 60° = 0.5라서 절반이 됩니다.</li><li><b>렌즈 반사</b>: 빛이 들어온 각과 나간 각은 같습니다. 카메라가 오른쪽 20°에 있으면, 왼쪽 20°에서 온 빛이 렌즈에 비쳐 카메라로 들어옵니다.</li><li><b>테의 그림자</b>: 테와 얼굴 사이가 2 cm일 때, 빛이 옆으로 45° 기울면 그림자는 2 × tan 45° = 2 cm 옆으로 밀립니다.</li></ul></div><div class="limit"><b>주의할 점</b> — 렌즈를 평평한 유리로, 빛을 한 방향으로 단순하게 놓은 실험입니다. 실제 렌즈는 볼록해서 반사가 더 넓은 각도에서 보입니다.</div>{talk([('jupanbot','e20','정면에서 정면 빛을 비추니 렌즈가 새하얘졌습니다.'),('fruitfly','e08','빛을 옆으로 조금만 옮겨 봐. 반사가 다른 데로 가거든.'),('doctor','e16','제 눈이 돌아왔군요. 이제 촬영을 마칩시다.')])}<div class="next"><a href="05_teacher.html">← 5장 작화선생의 소품</a><a href="index.html">목차로</a></div></div></section>
+<section id="note"><div class="wrap"><h2>읽는 법</h2><div class="box"><ul><li><b>렌즈 폭</b>: 옆으로 60° 돌리면 cos 60° = 0.5라서 절반이 됩니다.</li><li><b>렌즈 반사</b>: 빛이 들어온 각과 나간 각은 같습니다. 카메라가 오른쪽 20°에 있으면, 왼쪽 20°에서 온 빛이 렌즈에 비쳐 카메라로 들어옵니다.</li><li><b>테의 그림자</b>: 테와 얼굴 사이가 2 cm일 때, 빛이 옆으로 45° 기울면 그림자는 2 × tan 45° = 2 cm 옆으로 밀립니다.</li></ul></div><div class="limit"><b>주의할 점</b> — 렌즈를 평평한 유리로, 빛을 한 방향으로 단순하게 놓은 실험입니다. 실제 렌즈는 볼록해서 반사가 더 넓은 각도에서 보입니다.</div>{talk([('jupanbot','e20','정면에서 정면 빛을 비추니 렌즈가 새하얘졌습니다.'),('fruitfly','e08','빛을 옆으로 조금만 옮겨 봐. 반사가 다른 데로 가거든.'),('doctor','e16','제 눈이 돌아왔군요. 이제 촬영을 마칩시다.')])}<div class="next"><a href="05_teacher.html">← 5장 작화선생의 소품</a><a href="07_outfit_camera.html">7장 착장 촬영대 →</a></div></div></section>
 '''
     s+=kg('06_studio.html',[('concept/lens-ellipse','Concept','돌리면 좁아지는 렌즈','Foreshortened lens','#note','보이는 폭 = 실제 폭 × cos(각도)'),('concept/reflection','Concept','렌즈 반사','Law of reflection','#note','들어온 각과 나간 각이 같을 때 반사가 보인다'),('concept/frame-shadow','Concept','테의 그림자','Cast shadow offset','#note','밀린 거리 = 사이 거리 × tan(빛 각도)')],[('concept/lens-ellipse','relatedTo','concept/reflection'),('concept/reflection','relatedTo','concept/frame-shadow')])+foot()+'<script src="assets/studio.js"></script></body></html>'
     open(ROOT+'/06_studio.html','w').write(s)
@@ -161,4 +162,4 @@ def redo_jobs():
                 J.append(dict(key=k,size='1536x1024',refs=[ref],prompt=q,page=WHO[w]['file'],part=f"{WHO[w]['no']}장 {pr[1]} · {h}",alt=f"{WHO[w]['name']}의 {pr[1]} — {h}"))
     open(ROOT+'/docs/image_requests/jobs_redo.jsonl','w').write(''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in J)); return len(J)
 if __name__=='__main__':
-    guides.make(); [chapter(w) for w in ORD]; index(); studio(); print('redo',redo_jobs())
+    guides.make(); [chapter(w) for w in ORD]; index(); studio(); import outfit; outfit.page(); print('redo',redo_jobs())
