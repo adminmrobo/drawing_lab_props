@@ -11,7 +11,7 @@ SITE='https://adminmrobo.github.io/drawing_lab_props/'; REPO='https://github.com
 S1='https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/'; L15='https://adminmrobo.github.io/drawing_lab_15/'
 ENG='https://adminmrobo.github.io/drawing_lab_engine_part01/'
 AU='https://adminmrobo.github.io/who_am_i/who_am_i.html'; CR='https://github.com/adminmrobo/fruitfly-lab-expressions'
-SER='드로잉 연구실 · 소품 특집'; DATE='2027-01-01'; VER='v1.2'
+SER='드로잉 연구실 · 소품 특집'; DATE='2027-01-01'; VER='v1.3'
 NM=dict(doctor='박사',haru='하루',sia='시아',moa='모아',teacher='작화선생',jupanbot='주판봇',fruitfly='초파리 연구원',x1='X1',x2='X2',x3='X3')
 CL=dict(doctor='doc',haru='asst',sia='sia',moa='moa',teacher='tea',jupanbot='robo',fruitfly='fly',x1='x',x2='x',x3='x')
 FACE=dict(haru=('haru','e01'),sia=('sia','e13'),moa=('moa','e12'),doc=('doctor','e13'),tea=('teacher','e01'))
@@ -106,7 +106,7 @@ def chapter(w):
     s+=f'''<section class="room" id="num"><div class="wrap"><div class="roomno">{W['no']}장 · 숫자로 보기</div><h2>{E(N[0])}</h2><div class="box"><p>{E(N[1])}</p><ul>{''.join(f'<li>{E(x)}</li>' for x in N[2])}</ul><p><b>식으로 쓰면</b> {E(N[3])}</p></div>
 <div class="quiz" data-ans="{q[2]}"><div class="qq">확인 퀴즈 — {E(q[0])}</div><div class="opts">{''.join(f'<button type="button">{E(o)}</button>' for o in q[1])}</div><div class="fb" aria-live="polite"></div><span class="qok" hidden>{E(q[3])}</span><span class="qno" hidden>{E(q[4])}</span></div></div></section>
 <section class="room" id="judge"><div class="wrap"><div class="roomno">평가단 채점</div><h2>누가 {W['name']}의 소품을 더 잘 살렸나</h2><div class="tbl"><table><thead><tr><th>항목</th><th>주판봇</th><th>초파리 연구원</th></tr></thead><tbody>{''.join(f'<tr><td>{c}</td><td>{x}</td><td>{y}</td></tr>' for c,x,y in zip(('닮음','소품이 돋보이는 정도','재질 느낌'),a,b))}<tr><th>합계</th><th>{sum(a)}</th><th>{sum(b)}</th></tr></tbody></table></div>{talk([(f'x{j+1}','e13',t) for j,t in enumerate(C['say'])]+[('doctor','e10',f'{sum(a)} 대 {sum(b)}입니다. '+C['end'])])}<p class="hint">점수는 이야기 속 예시입니다.</p></div></section>
-<section><div class="wrap"><h2>다음으로</h2><div class="next"><a href="{pv[0]}">← {pv[1]}</a><a href="{nx[0]}">{nx[1]} →</a></div></div></section>
+{'<section><div class="wrap"><h2>안경과 넥타이를 돌려 보기</h2><p>박사의 입체 인형을 직접 돌리면서, 안경과 넥타이가 어디까지 보이는지 확인해 보세요. 둥근 안경으로도 바꿀 수 있습니다.</p><div class="next"><a href="07_outfit_camera.html?who=doctor#stage">착장 촬영대에서 박사 열기 →</a></div></div></section>' if w=='doc' else ''}<section><div class="wrap"><h2>다음으로</h2><div class="next"><a href="{pv[0]}">← {pv[1]}</a><a href="{nx[0]}">{nx[1]} →</a></div></div></section>
 '''
     nodes=[(f'application/{pr[0]}','Application',pr[1],pr[0].replace('_',' '),f'#{pr[0]}',pr[3]) for pr in ps]+[(f'concept/num-{w}','Concept',N[0],f'principle {w}','#num',N[3]),('method/one-change','Method','한 번에 하나만 바꾸기','Change one thing at a time',f'#{ps[0][0]}','기준 그림에서 카메라, 배치, 빛 가운데 하나만 바꿔 비교한다')]
     s+=kg(W['file'],nodes,[(f'concept/num-{w}','usedIn',f'application/{pr[0]}') for pr in ps]+[('method/one-change','usedIn',f'application/{pr[0]}') for pr in ps])+foot()+'</body></html>'

@@ -20,14 +20,14 @@ with P() as p:
             if f=='07_outfit_camera':
                 g.evaluate('OUTFIT.start()'); g.wait_for_function('OUTFIT.ready()',timeout=90000); a=g.evaluate("document.querySelectorAll('#of-mis .ok').length")
                 ck=lambda i,v:g.evaluate(f"document.querySelector('#{i} [data-v=\"{v}\"]').click()"); s=lambda i,v:g.evaluate(f"(()=>{{let e=document.getElementById('{i}');e.value={v};e.dispatchEvent(new Event('input'))}})()")
-                s('of-pitch',-20); ck('of-who','moa'); s('of-pitch',0); s('of-yaw',90); ck('of-who','sia'); s('of-yaw',110); g.wait_for_function('OUTFIT.ready()',timeout=90000); g.wait_for_timeout(1500)
+                s('of-pitch',-20); ck('of-who','moa'); s('of-pitch',0); s('of-yaw',90); ck('of-who','sia'); s('of-yaw',110); g.wait_for_timeout(200); ck('of-who','doctor'); ck('of-shot','bust'); s('of-yaw',45); g.wait_for_function('OUTFIT.ready()',timeout=90000); g.wait_for_timeout(1500)
                 print('착장 미션',a,'->',g.evaluate("document.querySelectorAll('#of-mis .ok').length")); g.screenshot(path=f'/tmp/of{w}.png',full_page=True)
                 for t in ('text','json'):
                     ck('of-tab',t); z=g.evaluate('document.documentElement.scrollWidth-innerWidth')
                     if z>0: bad=1; print('넘침',t,z)
                 g.evaluate("document.querySelector('#stage').scrollIntoView()"); g.wait_for_timeout(300); g.screenshot(path=f'/tmp/ofj{w}.png')
                 n=0
-                for who in ('haru','sia','moa','teacher'):
+                for who in ('haru','sia','moa','teacher','doctor'):
                     for i in range(g.evaluate(f"CASTS['{who}'].sets.length")):
                         x=g.evaluate(f"OUTFIT.make({{who:'{who}',set:{i},yaw:45,pitch:-20,dist:1,shot:'waist'}}).text"); n+=1
                         if 'undefined' in x or 'NaN' in x: bad=1; print('빈 값',who,i)

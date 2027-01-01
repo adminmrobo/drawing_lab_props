@@ -7,7 +7,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); big=sys.argv[1] i
 with P() as p:
     g=p.chromium.launch(args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']).new_page(viewport={'width':1280,'height':900})
     g.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort()); g.goto('http://localhost:8771/drawing_lab_props/07_outfit_camera.html'); g.evaluate('OUTFIT.start()')
-    for w in ['haru','sia','moa','teacher']:
+    for w in ['haru','sia','moa','teacher','doctor']:
         g.evaluate(f"OUTFIT.q.who='{w}';OUTFIT.q.set=OUTFIT.main('{w}');OUTFIT.show()"); g.wait_for_function('OUTFIT.ready()',timeout=90000); g.wait_for_timeout(500)
         for k in ['front','q45','side','back','high','low']:
             o=g.evaluate(f"(()=>{{let q=OUTFIT.q,c=OUTFIT.cams.{k};q.yaw=c[1];q.pitch=c[2];OUTFIT.show();let m=OUTFIT.make(q);VIEW.size=[1024,1536];redraw();let u=document.getElementById('gl').toDataURL();VIEW.size=null;return [u,{{name:c[0],vis:m.vis,part:m.part,hid:m.hid,shape:m.rows[8][2],text:m.text}}]}})()")
